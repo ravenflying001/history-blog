@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한국 고대사 비주류 역사학 도서관</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap');
+
+  :root {
+    --ink: #1a1208;
+    --paper: #f7f3ec;
+    --aged: #e8e0cc;
+    --accent: #8b3a0f;
+    --accent2: #2d5016;
+    --gold: #b8860b;
+    --muted: #6b5d4e;
+    --border: #c8b89a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    font-family: 'Noto Serif KR', serif;
+    color: var(--ink);
+    line-height: 1.8;
+  }
+
+  /* Header */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 60px 20px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px);
+  }
+
+  .header-badge {
+    display: inline-block;
+    border: 1px solid rgba(184,134,11,0.5);
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    padding: 5px 18px;
+    margin-bottom: 20px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+  }
+
+  header h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  header h1 span { color: var(--gold); }
+
+  .header-sub {
+    font-size: 0.95rem;
+    color: rgba(247,243,236,0.6);
+    letter-spacing: 0.15em;
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+
+  .header-desc {
+    max-width: 680px;
+    margin: 0 auto;
+    font-size: 0.9rem;
+    color: rgba(247,243,236,0.75);
+    line-height: 2;
+    font-weight: 300;
+    position: relative;
+  }
+
+  /* Nav */
+  nav {
+    background: var(--accent);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    overflow-x: auto;
+    max-width: 1100px;
+    margin: 0 auto;
+    scrollbar-width: none;
+  }
+
+  nav ul::-webkit-scrollbar { display: none; }
+
+  nav ul li a {
+    display: block;
+    padding: 14px 22px;
+    color: rgba(247,243,236,0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    transition: all 0.2s;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+
+  nav ul li a:hover,
+  nav ul li a.active {
+    color: var(--paper);
+    background: rgba(0,0,0,0.2);
+  }
+
+  /* Main layout */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Intro section */
+  .intro {
+    padding: 60px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .intro-quote {
+    font-size: 1.15rem;
+    color: var(--accent);
+    font-weight: 600;
+    border-left: 3px solid var(--accent);
+    border-right: 3px solid var(--accent);
+    padding: 20px 32px;
+    margin-bottom: 24px;
+    background: rgba(139,58,15,0.04);
+    line-height: 2;
+  }
+
+  .intro p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 2.1;
+    font-weight: 300;
+  }
+
+  /* Section */
+  .section {
+    padding: 60px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .section:nth-child(even) {
+    background: rgba(200,184,154,0.12);
+  }
+
+  .section-header {
+    max-width: 1100px;
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+
+  .section-tag {
+    background: var(--accent2);
+    color: white;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    padding: 3px 10px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.05em;
+  }
+
+  .section-count {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    margin-left: auto;
+  }
+
+  /* Book grid */
+  .book-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px;
+  }
+
+  .book-card {
+    background: white;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.25s ease;
+    cursor: default;
+  }
+
+  .book-card:hover {
+    box-shadow: 0 8px 32px rgba(26,18,8,0.12);
+    transform: translateY(-3px);
+    border-color: var(--accent);
+  }
+
+  .book-cover {
+    width: 100%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: var(--aged);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .book-cover-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    background: var(--bg, linear-gradient(160deg, #e8dfd0, #d4c8b0));
+  }
+
+  .placeholder-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.6;
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  .placeholder-author {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+
+  .book-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--accent);
+    color: white;
+    font-size: 0.65rem;
+    padding: 3px 8px;
+    letter-spacing: 0.1em;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+
+  .book-info {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .book-category {
+    font-size: 0.7rem;
+    color: var(--accent2);
+    letter-spacing: 0.2em;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 500;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .book-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 6px;
+    letter-spacing: 0.03em;
+  }
+
+  .book-author {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+    margin-bottom: 14px;
+  }
+
+  .book-desc {
+    font-size: 0.85rem;
+    color: #4a3d2e;
+    line-height: 1.9;
+    font-weight: 300;
+    flex: 1;
+    margin-bottom: 16px;
+  }
+
+  .book-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    border-top: 1px solid var(--aged);
+  }
+
+  .meta-tag {
+    background: var(--aged);
+    color: var(--muted);
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+
+  .meta-year {
+    background: rgba(139,58,15,0.08);
+    color: var(--accent);
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 500;
+    margin-left: auto;
+  }
+
+  /* Critique banner */
+  .critique-banner {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 48px 20px;
+    text-align: center;
+  }
+
+  .critique-banner h2 {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    color: var(--gold);
+  }
+
+  .critique-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    max-width: 900px;
+    margin: 32px auto 0;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .critique-item {
+    background: var(--ink);
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .critique-item .num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .critique-item .label {
+    font-size: 0.82rem;
+    color: rgba(247,243,236,0.65);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+  }
+
+  /* Theme section */
+  .theme-section {
+    padding: 60px 20px;
+    background: var(--aged);
+    border-top: 1px solid var(--border);
+  }
+
+  .theme-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .theme-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+    border-left: 4px solid var(--accent);
+  }
+
+  .theme-icon { font-size: 2rem; margin-bottom: 12px; }
+
+  .theme-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .theme-card p {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  /* Footer */
+  footer {
+    background: #0f0b06;
+    color: rgba(247,243,236,0.5);
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 0.82rem;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    line-height: 2;
+  }
+
+  footer .disclaimer {
+    max-width: 600px;
+    margin: 0 auto 16px;
+    font-size: 0.78rem;
+    color: rgba(247,243,236,0.35);
+    line-height: 1.8;
+  }
+
+  /* Filter buttons */
+  .filter-bar {
+    max-width: 1100px;
+    margin: 0 auto 32px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 6px 16px;
+    cursor: pointer;
+    font-family: 'Noto Sans KR', sans-serif;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.8rem; }
+    .book-grid { grid-template-columns: 1fr; }
+    .section-title { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="header-badge">비주류 역사학 · 재야 사학 · 고대사 비판</div>
+  <h1>한국 <span>고대사</span> 재조명</h1>
+  <p class="header-sub">역사 · 고고학 · 인류학으로 보는 또 다른 시각</p>
+  <p class="header-desc">
+    주류 강단 사학의 식민사관을 비판하고, 고조선·고구려·홍산문화 등
+    한국 고대사의 광활한 활동 영역을 고고학적·문헌학적 근거로 재조명하는
+    비주류 역사 도서 소개 사이트입니다.
+  </p>
+</header>
+
+<!-- Nav -->
+<nav>
+  <ul>
+    <li><a href="#all" class="active" onclick="filterBooks('all', this)">전체 보기</a></li>
+    <li><a href="#gojoseon" onclick="filterBooks('고조선', this)">고조선 · 단군</a></li>
+    <li><a href="#goguryeo" onclick="filterBooks('고구려', this)">고구려</a></li>
+    <li><a href="#hongsan" onclick="filterBooks('홍산문화', this)">홍산문화</a></li>
+    <li><a href="#china" onclick="filterBooks('한중관계', this)">한중 관계</a></li>
+    <li><a href="#general" onclick="filterBooks('고대국가', this)">고대 국가</a></li>
+  </ul>
+</nav>
+
+<!-- Intro -->
+<div class="intro">
+  <div class="intro-quote">
+    "역사는 승자의 기록이 아니라, 진실을 추구하는 자의 탐구여야 한다."
+  </div>
+  <p>
+    이 사이트는 대한민국 주류 강단 사학계가 외면하거나 금기시하는 한국 고대사 연구서들을 소개합니다.
+    고조선의 광활한 영역, 고구려의 대륙 활동, 홍산문명과의 연계성, 그리고 중국의 역사 왜곡에 맞서는
+    재야·비주류 학자들의 연구 성과를 한 자리에서 만나보실 수 있습니다.
+    이 책들은 학문적 논쟁의 대상이 될 수 있으나, 역사를 다양한 시각으로 바라보는 데 도움이 됩니다.
+  </p>
+</div>
+
+<!-- Stats -->
+<div class="critique-banner">
+  <h2>왜 비주류 역사학인가</h2>
+  <p style="color:rgba(247,243,236,0.6); font-size:0.9rem; font-weight:300; max-width:600px; margin:0 auto;">
+    주류 강단 사학이 다루지 않는 문헌·고고학적 증거들을 독립적으로 연구하는 학자들의 시각
+  </p>
+  <div class="critique-grid">
+    <div class="critique-item">
+      <span class="num">9</span>
+      <span class="label">수록 도서</span>
+    </div>
+    <div class="critique-item">
+      <span class="num">5</span>
+      <span class="label">주요 주제</span>
+    </div>
+    <div class="critique-item">
+      <span class="num">30+</span>
+      <span class="label">연구 논문</span>
+    </div>
+    <div class="critique-item">
+      <span class="num">1994~</span>
+      <span class="label">연구 시기</span>
+    </div>
+  </div>
+</div>
+
+<!-- Books Section -->
+<div class="section" id="books">
+  <div class="section-header container">
+    <span class="section-tag">도서 목록</span>
+    <h2 class="section-title">수록 도서</h2>
+    <span class="section-count" id="bookCount">총 9권</span>
+  </div>
+
+  <div class="container">
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterBooks('all', this)">전체</button>
+      <button class="filter-btn" onclick="filterBooks('고조선', this)">고조선 · 단군</button>
+      <button class="filter-btn" onclick="filterBooks('고구려', this)">고구려</button>
+      <button class="filter-btn" onclick="filterBooks('홍산문화', this)">홍산문화</button>
+      <button class="filter-btn" onclick="filterBooks('한중관계', this)">한중 관계</button>
+      <button class="filter-btn" onclick="filterBooks('고대국가', this)">고대 국가</button>
+    </div>
+  </div>
+
+  <div class="book-grid container" id="bookGrid">
+
+    <!-- Book 1 -->
+    <div class="book-card" data-category="고조선">
+      <div class="book-cover">
+        <img src="book1.jpg" alt="고조선연구" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#f0e8d8,#ddd0b8)">
+          <div class="placeholder-title">고조선연구<br>제1호</div>
+          <div class="placeholder-author">고조선학회</div>
+        </div>
+        <span class="book-badge">학술지</span>
+      </div>
+      <div class="book-info">
+        <div class="book-category">고조선 · 단군</div>
+        <div class="book-title">고조선연구 제1호</div>
+        <div class="book-author">고조선학회 편 · 지식산업사</div>
+        <div class="book-desc">
+          고조선학회가 발간한 첫 학술지. 신용하의 「고조선의 통치체제」, 윤내현의 「고대 문헌에 보이는 한국고대사의 두 가지 체계」, 복기대의 「만주지역 고고문화와 한국사의 관계」 등 주요 비주류 학자들의 연구 논문 수록.
+        </div>
+        <div class="book-meta">
+          <span class="meta-tag">학술지</span>
+          <span class="meta-tag">고고학</span>
+          <span class="meta-tag">문헌연구</span>
+          <span class="meta-year">2008</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Book 2 -->
+    <div class="book-card" data-category="고구려">
+      <div class="book-cover">
+        <img src="book2.jpg" alt="고구려가 왜 북경에 있을까" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#e0eaf5,#c8d8ec)">
+          <div class="placeholder-title">고구려가<br>왜 북경에<br>있을까</div>
+          <div class="placeholder-author">김호림 지음</div>
+        </div>
+        <span class="book-badge">답사기</span>
+      </div>
+      <div class="book-info">
+        <div class="book-category">고구려</div>
+        <div class="book-title">고구려가 왜 북경에 있을까</div>
+        <div class="book-author">김호림 지음 · 글누림</div>
+        <div class="book-desc">
+          산해관 남쪽의 고구려 유적을 직접 답사하며 기록한 현장 보고서. 고구려의 활동 영역이 현재의 중국 화북 지방까지 미쳤다는 대륙사관의 시각에서 유적과 문헌을 재검토한다.
+        </div>
+        <div class="book-meta">
+          <span class="meta-tag">현장답사</span>
+          <span class="meta-tag">대륙사관</span>
+          <span class="meta-tag">고구려유적</span>
+          <span class="meta-year">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Book 3 -->
+    <div class="book-card" data-category="한중관계">
+      <div class="book-cover">
+        <img src="book3.jpg" alt="중국은 역사상 한국의 일부였다" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#5a0a1a,#8b1a2a)">
+          <div class="placeholder-title" style="color:#fff">중국은 역사상<br>한국의 일부였다</div>
+          <div class="placeholder-author" style="color:rgba(255,255,255,0.7)">심백강 지음</div>
+        </div>
+        <span class="book-badge">비판서</span>
+      </div>
+      <div class="book-info">
+        <div class="book-category">한중 관계 · 역사 왜곡 비판</div>
+        <div class="book-title">중국은 역사상 한국의 일부였다</div>
+        <div class="book-author">심백강 지음 · 바른역사</div>
+        <div class="book-desc">
+          시진핑의 "한국은 역사상 중국의 일부였다"는 망언에 대한 공개 질의서. 한족·조선족·흉노족·거란족·몽골족·여진족 등 다민족이 함께 이룬 중국의 역사 구조를 분석하며 중화주의적 역사 왜곡을 정면 반박한다.
+        </div>
+        <div class="book-meta">
+          <span class="meta-tag">역사왜곡비판</span>
+          <span class="meta-tag">동북공정</span>
+          <span class="meta-tag">한중관계</span>
+          <span class="meta-year">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Book 4 -->
+    <div class="book-card" data-category="고구려">
+      <div class="book-cover">
+        <img src="book4.jpg" alt="제3의 고구려" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#1a1a1a,#2e2e2e)">
+          <div class="placeholder-title" style="color:#e8e0cc">제3의 고구려</div>
+          <div class="placeholder-author" style="color:rgba(232,224,204,0.7)">지배선 지음</div>
+        </div>
+        <span class="book-badge">역사서</span>
+      </div>
+      <div class="book-info">
+        <div class="book-category">고구려 · 대륙사</div>
+        <div class="book-title">제3의 고구려</div>
+        <div class="book-author">지배선 지음 · 청년정신</div>
+        <div class="book-desc">
+          이정기(李正己)와 제나라 60년사를 조명한 역작. 9세기 초 산동(山東) 반도에 할거했던 고구려계 이정기 세력의 역사를 통해 고구려가 멸망 이후에도 대륙에서 지속된 '제3의 고구려'를 규명한다.
+        </div>
+        <div class="book-meta">
+          <span class="meta-tag">이정기</span>
+          <span class="meta-tag">제나라</span>
+          <span class="meta-tag">대륙고구려</span>
+          <span class="meta-year">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Book 5 -->
+    <div class="book-card" data-category="고조선">
+      <div class="book-cover">
+        <img src="book5.jpg" alt="단군과 고조선에 관한 연구론문집" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#f5f0e8,#e8e0cc)">
+          <div class="placeholder-title">단군과 고조선에<br>관한 연구론문집</div>
+          <div class="placeholder-author">白山資料院</div>
+        </div>
+        <span class="book-badge">논문집</span>
+      </div>
+      <div class="book-info">
+        <div class="book-category">고조선 · 단군</div>
+        <div class="book-title">단군과 고조선에 관한 연구론문집</div>
+        <div class="book-author">백산자료원(白山資料院) 편</div>
+        <div class="book-desc">
+          1994년 백산자료원이 편집·발간한 단군 및 고조선 연구 논문 모음집. 한국 고대사에서 단군 신화의 역사적 실체와 고조선의 시간적·공간적 범위를 다양한 시각으로 검토한 연구자들의 논문을 집대성.
+        </div>
+        <div class="book-meta">
+          <span class="meta-tag">논문집</span>
+          <span class="meta-tag">단군</span>
+          <span class="meta-tag">고조선실체</span>
+          <span class="meta-year">1994</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Book 6 -->
+    <div class="book-card" data-category="홍산문화">
+      <div class="book-cover">
+        <img src="book6.jpg" alt="홍산문화의 이해" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#f5f5f5,#e8e8e8)">
+          <div class="placeholder-title">홍산문화의<br>이해<br>紅山文化</div>
+          <div class="placeholder-author">복기대 지음</div>
+        </div>
+        <span class="book-badge">학술서</span>
+      </div>
+      <div class="book-info">
+        <div class="book-category">홍산문화 · 한국·중국 문명 기원</div>
+        <div class="book-title">홍산문화의 이해 (紅山文化)</div>
+        <div class="book-author">복기대 지음 · 우리역사연구재단</div>
+        <div class="book-desc">
+          내몽골 홍산(紅山) 지역의 신석기~청동기 문화가 한국과 중국 문명의 공통 기원임을 고고학적 관점에서 분석. 요하문명론과의 연계 속에서 한민족 문화의 뿌리를 재조명하는 전문 학술서.
+        </div>
+        <div class="book-meta">
+          <span class="meta-tag">홍산문명</span>
+          <span class="meta-tag">요하문명</span>
+          <span class="meta-tag">고고학</span>
+          <span class="meta-year">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Book 7 -->
+    <div class="book-card" data-category="고조선">
+      <div class="book-cover">
+        <img src="book7.jpg" alt="환단고기" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#f7f3ec,#ede5d5)">
+          <div class="placeholder-title">환단고기<br>桓檀古記</div>
+          <div class="placeholder-author">이기동·정창건 역해</div>
+        </div>
+        <span class="book-badge">고전</span>
+      </div>
+      <div class="book-info">
+        <div class="book-category">고조선 · 상고사 · 철학</div>
+        <div class="book-title">환단고기 (桓檀古記)</div>
+        <div class="book-author">이기동·정창건 역해 · 도서출판 행촌</div>
+        <div class="book-desc">
+          환단고기의 철학과 사상을 전면 재해석한 역해본. 『삼성기』·『단군세기』·『북부여기』·『태백일사』를 담은 환단고기를 한국 상고사의 핵심 사료로서 재조명. 진위 논란과 별개로 한국 민족사 인식의 원형을 담은 텍스트.
+        </div>
+        <div class="book-meta">
+          <span class="meta-tag">환단고기</span>
+          <span class="meta-tag">상고사</span>
+          <span class="meta-tag">역해</span>
+          <span class="meta-year">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Book 8 -->
+    <div class="book-card" data-category="고구려">
+      <div class="book-cover">
+        <img src="book8.jpg" alt="광개토태왕비 연구" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#f5f0e0,#e8e0c0)">
+          <div class="placeholder-title" style="font-size:0.9rem">廣開土境<br>平安好太王碑<br>연구</div>
+          <div class="placeholder-author">黎(Li)민족사연구회</div>
+        </div>
+        <span class="book-badge">비문연구</span>
+      </div>
+      <div class="book-info">
+        <div class="book-category">고구려 · 광개토태왕비</div>
+        <div class="book-title">廣開土境平安好太王碑 연구</div>
+        <div class="book-author">黎(Li)민족사연구회</div>
+        <div class="book-desc">
+          온고지신(溫故知新)·도고지신(道古知新)의 방법론으로 광개토태왕비를 재해석. 서화정성(西華頂城)에서 서나벌(徐那伐·경주)까지 동이고구리 영역을 지도로 재구성. 중국·일본의 비문 변조설을 정면 비판.
+        </div>
+        <div class="book-meta">
+          <span class="meta-tag">광개토태왕비</span>
+          <span class="meta-tag">비문연구</span>
+          <span class="meta-tag">영토비판</span>
+          <span class="meta-year">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Book 9 -->
+    <div class="book-card" data-category="고대국가">
+      <div class="book-cover">
+        <img src="book9.jpg" alt="우리 고대 국가 위치를 찾다" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#d4b870,#b89040)">
+          <div class="placeholder-title">우리 고대 국가<br>위치를 찾다<br>제1권</div>
+          <div class="placeholder-author">전우성 지음</div>
+        </div>
+        <span class="book-badge">전10권 시리즈</span>
+      </div>
+      <div class="book-info">
+        <div class="book-category">고대 국가 · 영토 재고증</div>
+        <div class="book-title">우리 고대 국가 위치를 찾다 제1권</div>
+        <div class="book-author">전우성 지음 · 한솜미디어 (전 10권)</div>
+        <div class="book-desc">
+          한국·중국 정사 기록을 근거로 고구려·백제·신라의 실제 위치를 재비정(再比定). 주류 강단 사학계 '젊은 역사학자 모임'의 「욕망 너머의 한국 고대사」를 비판·반론하며, 요서백제·대륙신라 등 대륙사관을 체계적으로 논증.
+        </div>
+        <div class="book-meta">
+          <span class="meta-tag">대륙사관</span>
+          <span class="meta-tag">영토비정</span>
+          <span class="meta-tag">삼국사</span>
+          <span class="meta-year">—</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Themes -->
+<div class="theme-section">
+  <div class="section-header container" style="margin-bottom:32px">
+    <span class="section-tag">주요 쟁점</span>
+    <h2 class="section-title">비주류 역사학의 핵심 주제</h2>
+  </div>
+  <div class="theme-grid container">
+    <div class="theme-card">
+      <div class="theme-icon">🗺️</div>
+      <h3>고조선의 강역 문제</h3>
+      <p>주류 사학은 고조선을 한반도 북부와 요동 일부로 한정하지만, 비주류에서는 요서·만주 전역을 포괄하는 광역 국가로 파악한다.</p>
+    </div>
+    <div class="theme-card">
+      <div class="theme-icon">🏯</div>
+      <h3>고구려의 대륙 활동</h3>
+      <p>산동반도·화북 지역의 유적과 이정기 세력의 사례를 통해 고구려 문명권이 현재의 중국 영내 깊숙이 존재했음을 논증한다.</p>
+    </div>
+    <div class="theme-card">
+      <div class="theme-icon">🏺</div>
+      <h3>홍산문화와 한민족</h3>
+      <p>기원전 4500~3000년 요하 유역 홍산문화를 한민족 원류 문명과 연결 짓는 고고학적 연구. 중국 문명의 단일 기원설에 도전한다.</p>
+    </div>
+    <div class="theme-card">
+      <div class="theme-icon">📜</div>
+      <h3>식민사관 비판</h3>
+      <p>일제강점기 조선총독부 주도의 역사 축소·왜곡이 현재 강단 사학에 그대로 계승되고 있다는 비판적 시각을 제시한다.</p>
+    </div>
+    <div class="theme-card">
+      <div class="theme-icon">🇨🇳</div>
+      <h3>동북공정 반박</h3>
+      <p>중국의 동북공정(東北工程)이 고구려·발해를 중국사로 편입하려는 정치적 시도임을 문헌·고고학 양면에서 반박한다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p class="disclaimer">
+    이 사이트에서 소개하는 도서들은 한국 학술계 내 비주류·재야 역사학의 시각을 담고 있으며,
+    일부 주장은 학문적 검증과 논쟁의 대상이 될 수 있습니다.
+    다양한 역사 해석의 존재를 알리고 독자적 판단을 돕기 위한 목적으로 운영됩니다.
+  </p>
+  <p>한국 고대사 재조명 도서관 &nbsp;|&nbsp; 이미지를 book1.jpg ~ book9.jpg 파일명으로 교체하시면 표지가 표시됩니다.</p>
+</footer>
+
+<script>
+  function filterBooks(category, el) {
+    // Nav/filter button active state
+    document.querySelectorAll('.filter-btn, nav a').forEach(b => b.classList.remove('active'));
+    if (el) el.classList.add('active');
+
+    const cards = document.querySelectorAll('.book-card');
+    let count = 0;
+    cards.forEach(card => {
+      const match = category === 'all' || card.dataset.category === category;
+      card.style.display = match ? '' : 'none';
+      if (match) count++;
+    });
+    document.getElementById('bookCount').textContent = `총 ${count}권`;
+    return false;
+  }
+
+  // Sync nav and filter buttons
+  document.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelectorAll('nav a').forEach(x => x.classList.remove('active'));
+      a.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
