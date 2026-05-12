@@ -1,890 +1,830 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>한국 고대사 비주류 역사학 도서관</title>
+<meta name="description" content="비주류 시각으로 바라보는 한국 고대사 연구 블로그">
+<title>고대사의 빛 | 한국 고대사 연구</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap');
+:root {
+  --serif: 'Batang','바탕','NanumMyeongjo','Apple Myungjo',Georgia,serif;
+  --sans:  'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','NanumGothic',sans-serif;
+  --bg:#f8f5f0; --surface:#ffffff; --ink:#1a1208; --muted:#7a6e60;
+  --border:#ddd6c8; --accent:#8b3a0f; --accent-h:#7a3008;
+  --green:#2d5016; --gold:#b8860b; --gold-h:#a07508;
+  --shadow-sm:0 1px 4px rgba(0,0,0,.06); --shadow-md:0 4px 16px rgba(0,0,0,.10); --shadow-lg:0 10px 40px rgba(0,0,0,.14);
+  --radius:4px; --trans:.18s ease;
+}
+[data-theme="dark"] {
+  --bg:#141009; --surface:#1e1810; --ink:#f0e8d8; --muted:#a09080;
+  --border:#362a1c;
+  --shadow-sm:0 1px 4px rgba(0,0,0,.3); --shadow-md:0 4px 16px rgba(0,0,0,.4); --shadow-lg:0 10px 40px rgba(0,0,0,.5);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.8;transition:background var(--trans),color var(--trans);}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
 
-  :root {
-    --ink: #1a1208;
-    --paper: #f7f3ec;
-    --aged: #e8e0cc;
-    --accent: #8b3a0f;
-    --accent2: #2d5016;
-    --gold: #b8860b;
-    --muted: #6b5d4e;
-    --border: #c8b89a;
-  }
+/* ── 버튼 ── */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 22px;border:none;border-radius:var(--radius);font-family:var(--sans);font-size:.85rem;font-weight:500;letter-spacing:.04em;cursor:pointer;transition:all var(--trans);white-space:nowrap;line-height:1;}
+.btn-primary{background:var(--accent);color:#fff;} .btn-primary:hover{background:var(--accent-h);transform:translateY(-1px);box-shadow:var(--shadow-md);}
+.btn-gold{background:var(--gold);color:#fff;} .btn-gold:hover{background:var(--gold-h);transform:translateY(-1px);box-shadow:var(--shadow-md);}
+.btn-dark{background:var(--ink);color:var(--bg);} .btn-dark:hover{opacity:.85;transform:translateY(-1px);}
+.btn-outline{background:transparent;color:var(--accent);border:1.5px solid var(--accent);} .btn-outline:hover{background:var(--accent);color:#fff;}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border);} .btn-ghost:hover{color:var(--ink);border-color:var(--ink);}
+.btn-sm{padding:7px 15px;font-size:.78rem;} .btn-lg{padding:14px 34px;font-size:.95rem;}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+/* ── 헤더 ── */
+.site-header{position:sticky;top:0;z-index:300;background:var(--ink);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);}
+.header-inner{max-width:1180px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:16px;}
+.site-logo{font-size:1.1rem;font-weight:700;letter-spacing:.04em;white-space:nowrap;flex-shrink:0;}
+.site-logo em{color:var(--gold);font-style:normal;}
+.header-nav{display:flex;gap:2px;margin-left:auto;}
+.header-nav a{font-family:var(--sans);font-size:.8rem;color:rgba(255,255,255,.7);padding:7px 13px;border-radius:var(--radius);letter-spacing:.04em;transition:all var(--trans);}
+.header-nav a:hover,.header-nav a.active{color:#fff;background:rgba(255,255,255,.12);}
+.header-actions{display:flex;gap:8px;margin-left:12px;flex-shrink:0;}
+.theme-btn{background:rgba(255,255,255,.1);border:none;color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;transition:background var(--trans);}
+.theme-btn:hover{background:rgba(255,255,255,.2);}
+.hamburger{display:none;background:rgba(255,255,255,.1);border:none;color:#fff;width:36px;height:36px;border-radius:var(--radius);align-items:center;justify-content:center;cursor:pointer;flex-direction:column;gap:5px;padding:8px;}
+.hamburger span{display:block;width:20px;height:2px;background:#fff;border-radius:1px;}
+.mobile-menu{display:none;position:absolute;top:60px;left:0;right:0;background:var(--ink);padding:12px 0;box-shadow:var(--shadow-lg);z-index:299;}
+.mobile-menu.open{display:block;}
+.mobile-menu a{display:block;font-family:var(--sans);font-size:.9rem;color:rgba(255,255,255,.75);padding:12px 24px;transition:all var(--trans);}
+.mobile-menu a:hover{color:#fff;background:rgba(255,255,255,.08);}
+.mobile-actions{padding:12px 24px;display:flex;gap:10px;}
 
-  body {
-    background: var(--paper);
-    font-family: 'Noto Serif KR', serif;
-    color: var(--ink);
-    line-height: 1.8;
-  }
+/* ── 히어로 ── */
+.hero{background:linear-gradient(135deg,#100800 0%,#2a1000 40%,#0e1a06 100%);color:#fff;padding:70px 24px 60px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(ellipse at 30% 50%,rgba(184,134,11,.12),transparent 60%),radial-gradient(ellipse at 70% 30%,rgba(139,58,15,.1),transparent 50%);pointer-events:none;}
+.hero-inner{position:relative;max-width:700px;margin:0 auto;}
+.hero-badge{display:inline-block;border:1px solid rgba(184,134,11,.5);color:var(--gold);font-family:var(--sans);font-size:.7rem;letter-spacing:.4em;padding:5px 18px;margin-bottom:20px;}
+.hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:700;line-height:1.3;margin-bottom:16px;}
+.hero h1 em{color:var(--gold);font-style:normal;}
+.hero-desc{font-family:var(--sans);font-size:.9rem;color:rgba(255,255,255,.65);margin-bottom:32px;line-height:1.8;}
+.hero-search{display:flex;max-width:480px;margin:0 auto 32px;border:1px solid rgba(255,255,255,.2);border-radius:var(--radius);overflow:hidden;background:rgba(255,255,255,.07);}
+.hero-search input{flex:1;background:transparent;border:none;padding:13px 18px;color:#fff;font-family:var(--sans);font-size:.9rem;outline:none;}
+.hero-search input::placeholder{color:rgba(255,255,255,.4);}
+.hero-search button{background:var(--gold);border:none;color:#fff;padding:0 20px;cursor:pointer;font-size:1rem;transition:background var(--trans);}
+.hero-search button:hover{background:var(--gold-h);}
+.hero-stats{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;}
+.hero-stat .num{display:block;font-size:1.6rem;font-weight:700;color:var(--gold);}
+.hero-stat .lbl{font-family:var(--sans);font-size:.72rem;color:rgba(255,255,255,.5);letter-spacing:.15em;}
 
-  /* Header */
-  header {
-    background: var(--ink);
-    color: var(--paper);
-    text-align: center;
-    padding: 60px 20px 50px;
-    position: relative;
-    overflow: hidden;
-  }
+/* ── 카테고리 탭 ── */
+.cat-tabs{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:60px;z-index:200;box-shadow:var(--shadow-sm);}
+.cat-tabs-inner{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;}
+.cat-tabs-inner::-webkit-scrollbar{display:none;}
+.cat-tab{font-family:var(--sans);font-size:.82rem;padding:14px 18px;border:none;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all var(--trans);letter-spacing:.04em;}
+.cat-tab:hover{color:var(--ink);}
+.cat-tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600;}
 
-  header::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background-image:
-      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px),
-      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px);
-  }
+/* ── 레이아웃 ── */
+.layout{max-width:1180px;margin:0 auto;padding:44px 24px;display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start;}
+.section-label{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:10px;text-transform:uppercase;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
 
-  .header-badge {
-    display: inline-block;
-    border: 1px solid rgba(184,134,11,0.5);
-    color: var(--gold);
-    font-size: 0.75rem;
-    letter-spacing: 0.4em;
-    padding: 5px 18px;
-    margin-bottom: 20px;
-    font-family: 'Noto Sans KR', sans-serif;
-    font-weight: 300;
-  }
+/* ── 추천 포스트 ── */
+.featured-wrap{margin-bottom:40px;}
+.featured-card{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-sm);display:grid;grid-template-columns:300px 1fr;overflow:hidden;cursor:pointer;transition:all var(--trans);}
+.featured-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);}
+.featured-img{min-height:220px;overflow:hidden;position:relative;background:var(--bg);}
+.featured-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.featured-card:hover .featured-img img{transform:scale(1.05);}
+.featured-img-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4.5rem;}
+.featured-img-badge{position:absolute;top:14px;left:14px;background:var(--gold);color:#fff;font-family:var(--sans);font-size:.67rem;letter-spacing:.15em;padding:4px 11px;z-index:2;}
+.featured-body{padding:30px 32px;display:flex;flex-direction:column;}
+.featured-cat{font-family:var(--sans);font-size:.7rem;letter-spacing:.15em;color:var(--accent);font-weight:600;margin-bottom:10px;text-transform:uppercase;}
+.featured-title{font-size:1.3rem;font-weight:700;line-height:1.45;margin-bottom:12px;transition:color var(--trans);}
+.featured-card:hover .featured-title{color:var(--accent);}
+.featured-excerpt{font-family:var(--sans);font-size:.84rem;color:var(--muted);line-height:1.85;margin-bottom:20px;flex:1;}
+.featured-footer{display:flex;align-items:center;gap:10px;}
+.post-author-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff;flex-shrink:0;}
+.post-author-name{font-family:var(--sans);font-size:.78rem;color:var(--ink);font-weight:500;}
+.post-author-date{font-family:var(--sans);font-size:.74rem;color:var(--muted);}
 
-  header h1 {
-    font-size: 2.6rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    margin-bottom: 12px;
-    position: relative;
-  }
+/* ── 포스트 그리드 ── */
+.post-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+.post-card{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;cursor:pointer;transition:all var(--trans);overflow:hidden;}
+.post-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);}
+.post-card-img{aspect-ratio:16/9;overflow:hidden;position:relative;background:var(--bg);}
+.post-card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.post-card:hover .post-card-img img{transform:scale(1.06);}
+.post-card-img-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;}
+.post-card-cat{position:absolute;bottom:10px;left:10px;font-family:var(--sans);font-size:.65rem;letter-spacing:.1em;padding:3px 9px;color:#fff;font-weight:600;z-index:2;}
+.post-card-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;}
+.post-card-title{font-size:1rem;font-weight:700;line-height:1.5;margin-bottom:10px;transition:color var(--trans);}
+.post-card:hover .post-card-title{color:var(--accent);}
+.post-card-excerpt{font-family:var(--sans);font-size:.8rem;color:var(--muted);line-height:1.8;margin-bottom:16px;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.post-card-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:1px solid var(--border);}
+.post-card-meta{display:flex;align-items:center;gap:6px;font-family:var(--sans);font-size:.73rem;color:var(--muted);flex-wrap:wrap;}
+.post-tags-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;}
+.tag{background:var(--bg);color:var(--muted);font-family:var(--sans);font-size:.7rem;padding:3px 9px;border-radius:10px;border:1px solid var(--border);}
+.load-more{text-align:center;margin-top:32px;}
 
-  header h1 span { color: var(--gold); }
+/* ── 사이드바 ── */
+.sidebar{display:flex;flex-direction:column;gap:24px;}
+.widget{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden;}
+.widget-head{background:var(--ink);color:#fff;font-family:var(--sans);font-size:.75rem;letter-spacing:.2em;padding:10px 18px;}
+.widget-body{padding:18px;}
+.profile-avatar{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 12px;}
+.profile-name{text-align:center;font-weight:700;font-size:.95rem;margin-bottom:4px;}
+.profile-bio{text-align:center;font-family:var(--sans);font-size:.78rem;color:var(--muted);line-height:1.7;margin-bottom:14px;}
+.cat-list{list-style:none;}
+.cat-list li{border-bottom:1px solid var(--border);}
+.cat-list li:last-child{border-bottom:none;}
+.cat-list li a{display:flex;width:100%;justify-content:space-between;align-items:center;padding:9px 0;font-family:var(--sans);font-size:.83rem;cursor:pointer;transition:color var(--trans);}
+.cat-list li:hover a{color:var(--accent);}
+.cat-count{background:var(--bg);font-size:.7rem;padding:2px 8px;border-radius:10px;color:var(--muted);}
+.recent-list{list-style:none;display:flex;flex-direction:column;gap:14px;}
+.recent-item{display:flex;gap:12px;cursor:pointer;align-items:flex-start;}
+.recent-item:hover .recent-title{color:var(--accent);}
+.recent-num{font-size:1.3rem;font-weight:700;color:var(--border);line-height:1;flex-shrink:0;width:26px;padding-top:2px;}
+.recent-title{font-size:.82rem;line-height:1.5;transition:color var(--trans);}
+.recent-date{font-family:var(--sans);font-size:.7rem;color:var(--muted);margin-top:2px;}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:7px;}
+.tag-cloud a{background:var(--bg);border:1px solid var(--border);font-family:var(--sans);font-size:.75rem;padding:4px 11px;border-radius:10px;color:var(--muted);transition:all var(--trans);cursor:pointer;}
+.tag-cloud a:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+.subscribe-form{display:flex;flex-direction:column;gap:8px;}
+.subscribe-form input{border:1px solid var(--border);padding:9px 12px;font-family:var(--sans);font-size:.82rem;outline:none;background:var(--bg);color:var(--ink);transition:border-color var(--trans);border-radius:var(--radius);}
+.subscribe-form input:focus{border-color:var(--accent);}
+.contrib-widget{background:linear-gradient(135deg,var(--ink),#2a1a00);color:#fff;border:none;}
+.contrib-widget .widget-head{background:rgba(255,255,255,.08);}
+.contrib-widget p{font-family:var(--sans);font-size:.8rem;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:14px;}
+.github-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);font-family:var(--sans);font-size:.78rem;padding:8px 16px;border-radius:20px;transition:all var(--trans);cursor:pointer;}
+.github-badge:hover{background:rgba(255,255,255,.14);color:#fff;}
 
-  .header-sub {
-    font-size: 0.95rem;
-    color: rgba(247,243,236,0.6);
-    letter-spacing: 0.15em;
-    font-weight: 300;
-    margin-bottom: 28px;
-  }
+/* ── 기여 섹션 ── */
+.contribute-section{background:linear-gradient(135deg,#0f0800,#1a0f00);color:#fff;padding:64px 24px;text-align:center;margin-top:64px;}
+.contribute-section h2{font-size:1.8rem;margin-bottom:12px;}
+.contribute-section h2 em{color:var(--gold);font-style:normal;}
+.contribute-section>p{font-family:var(--sans);font-size:.9rem;color:rgba(255,255,255,.65);max-width:520px;margin:0 auto 28px;line-height:1.9;}
+.contribute-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:40px;}
+.contribute-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;max-width:900px;margin:0 auto;background:rgba(255,255,255,.08);}
+.step-card{background:rgba(255,255,255,.03);padding:28px 20px;text-align:center;}
+.step-card .step-num{font-size:2rem;font-weight:700;color:var(--gold);display:block;margin-bottom:8px;}
+.step-card h4{font-size:.9rem;margin-bottom:8px;}
+.step-card p{font-family:var(--sans);font-size:.78rem;color:rgba(255,255,255,.55);line-height:1.7;}
 
-  .header-desc {
-    max-width: 680px;
-    margin: 0 auto;
-    font-size: 0.9rem;
-    color: rgba(247,243,236,0.75);
-    line-height: 2;
-    font-weight: 300;
-    position: relative;
-  }
+/* ── 포스트 모달 ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:600;overflow-y:auto;padding:32px 16px;}
+.modal-overlay.open{display:flex;justify-content:center;align-items:flex-start;}
+.modal{background:var(--surface);max-width:780px;width:100%;position:relative;animation:modalIn .25s ease;border-radius:var(--radius);}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modal-close-btn{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.35);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;transition:background var(--trans);}
+.modal-close-btn:hover{background:rgba(0,0,0,.55);}
+.modal-hero{min-height:240px;display:flex;align-items:flex-end;position:relative;overflow:hidden;border-radius:var(--radius) var(--radius) 0 0;}
+.modal-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.modal-hero-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;}
+.modal-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8) 0%,transparent 60%);}
+.modal-hero-content{position:relative;padding:28px 36px 32px;}
+.modal-cat-badge{display:inline-block;font-family:var(--sans);font-size:.68rem;letter-spacing:.12em;padding:3px 10px;color:#fff;font-weight:600;margin-bottom:10px;border-radius:2px;}
+.modal-title{font-size:1.5rem;font-weight:700;color:#fff;line-height:1.4;margin-bottom:10px;}
+.modal-meta-row{display:flex;gap:16px;font-family:var(--sans);font-size:.78rem;color:rgba(255,255,255,.65);flex-wrap:wrap;}
+.modal-body{padding:36px;font-size:.97rem;line-height:2;color:var(--ink);}
+.modal-body p{margin-bottom:20px;}
+.modal-body h3{font-size:1.05rem;font-weight:700;color:var(--ink);margin:28px 0 12px;padding-left:12px;border-left:3px solid var(--accent);}
+.modal-body blockquote{border-left:3px solid var(--gold);background:rgba(184,134,11,.06);padding:16px 20px;margin:20px 0;font-style:italic;color:var(--muted);font-size:.93rem;}
+.modal-actions{padding:0 36px 32px;display:flex;gap:10px;flex-wrap:wrap;}
 
-  /* Nav */
-  nav {
-    background: var(--accent);
-    padding: 0;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-  }
+/* ── 글쓰기 패널 ── */
+.write-overlay,.submit-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:700;overflow-y:auto;padding:24px 16px;}
+.write-overlay.open,.submit-overlay.open{display:flex;justify-content:center;align-items:flex-start;}
+.write-panel{background:var(--surface);max-width:680px;width:100%;border-radius:var(--radius);animation:modalIn .25s ease;overflow:hidden;}
+.write-header{background:var(--ink);color:#fff;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;}
+.write-header h3{font-size:1rem;font-weight:700;}
+.write-close{background:none;border:none;color:rgba(255,255,255,.7);font-size:1.3rem;cursor:pointer;line-height:1;}
+.write-close:hover{color:#fff;}
+.write-body{padding:24px;}
+.form-group{margin-bottom:18px;}
+.form-label{display:block;font-family:var(--sans);font-size:.8rem;font-weight:600;color:var(--ink);margin-bottom:7px;letter-spacing:.04em;}
+.form-input{width:100%;border:1.5px solid var(--border);padding:10px 14px;font-family:var(--sans);font-size:.88rem;color:var(--ink);background:var(--bg);border-radius:var(--radius);outline:none;transition:border-color var(--trans);}
+.form-input:focus{border-color:var(--accent);}
+.form-textarea{min-height:130px;resize:vertical;line-height:1.7;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.img-upload-area{border:2px dashed var(--border);border-radius:var(--radius);padding:24px;text-align:center;cursor:pointer;transition:all var(--trans);background:var(--bg);}
+.img-upload-area:hover{border-color:var(--accent);background:rgba(139,58,15,.04);}
+.img-preview-box{max-height:160px;border-radius:var(--radius);margin:0 auto;object-fit:cover;}
+.write-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;}
 
-  nav ul {
-    list-style: none;
-    display: flex;
-    overflow-x: auto;
-    max-width: 1100px;
-    margin: 0 auto;
-    scrollbar-width: none;
-  }
+/* ── FAB / 맨위로 ── */
+.fab{position:fixed;bottom:28px;right:28px;z-index:400;width:54px;height:54px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:1.4rem;cursor:pointer;box-shadow:0 4px 20px rgba(139,58,15,.4);display:flex;align-items:center;justify-content:center;transition:all var(--trans);}
+.fab:hover{background:var(--accent-h);transform:scale(1.08);}
+.back-top{position:fixed;bottom:96px;right:28px;z-index:400;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--muted);display:none;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;box-shadow:var(--shadow-md);transition:all var(--trans);}
+.back-top.show{display:flex;}
+.back-top:hover{color:var(--accent);border-color:var(--accent);}
+.reading-bar{position:fixed;top:0;left:0;height:3px;background:var(--gold);width:0%;z-index:999;}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-family:var(--sans);font-size:.85rem;padding:12px 24px;border-radius:var(--radius);box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:all .3s;z-index:900;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
-  nav ul::-webkit-scrollbar { display: none; }
+/* ── 푸터 ── */
+footer{background:var(--ink);color:rgba(255,255,255,.55);text-align:center;padding:44px 24px;}
+.footer-logo{font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:12px;}
+.footer-logo em{color:var(--gold);font-style:normal;}
+footer>p{font-family:var(--sans);font-size:.8rem;line-height:1.9;max-width:500px;margin:0 auto 16px;}
+.footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:24px;}
+.footer-links a{font-family:var(--sans);font-size:.78rem;color:rgba(255,255,255,.45);transition:color var(--trans);cursor:pointer;}
+.footer-links a:hover{color:var(--gold);}
+.footer-copy{font-family:var(--sans);font-size:.72rem;color:rgba(255,255,255,.22);}
 
-  nav ul li a {
-    display: block;
-    padding: 14px 22px;
-    color: rgba(247,243,236,0.8);
-    text-decoration: none;
-    font-size: 0.85rem;
-    letter-spacing: 0.1em;
-    white-space: nowrap;
-    transition: all 0.2s;
-    font-family: 'Noto Sans KR', sans-serif;
-  }
-
-  nav ul li a:hover,
-  nav ul li a.active {
-    color: var(--paper);
-    background: rgba(0,0,0,0.2);
-  }
-
-  /* Main layout */
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
-
-  /* Intro section */
-  .intro {
-    padding: 60px 20px;
-    max-width: 800px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .intro-quote {
-    font-size: 1.15rem;
-    color: var(--accent);
-    font-weight: 600;
-    border-left: 3px solid var(--accent);
-    border-right: 3px solid var(--accent);
-    padding: 20px 32px;
-    margin-bottom: 24px;
-    background: rgba(139,58,15,0.04);
-    line-height: 2;
-  }
-
-  .intro p {
-    font-size: 0.95rem;
-    color: var(--muted);
-    line-height: 2.1;
-    font-weight: 300;
-  }
-
-  /* Section */
-  .section {
-    padding: 60px 20px;
-    border-top: 1px solid var(--border);
-  }
-
-  .section:nth-child(even) {
-    background: rgba(200,184,154,0.12);
-  }
-
-  .section-header {
-    max-width: 1100px;
-    margin: 0 auto 40px;
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-  }
-
-  .section-tag {
-    background: var(--accent2);
-    color: white;
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    padding: 3px 10px;
-    font-family: 'Noto Sans KR', sans-serif;
-    font-weight: 300;
-  }
-
-  .section-title {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--ink);
-    letter-spacing: 0.05em;
-  }
-
-  .section-count {
-    font-size: 0.8rem;
-    color: var(--muted);
-    font-family: 'Noto Sans KR', sans-serif;
-    font-weight: 300;
-    margin-left: auto;
-  }
-
-  /* Book grid */
-  .book-grid {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 28px;
-  }
-
-  .book-card {
-    background: white;
-    border: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    transition: all 0.25s ease;
-    cursor: default;
-  }
-
-  .book-card:hover {
-    box-shadow: 0 8px 32px rgba(26,18,8,0.12);
-    transform: translateY(-3px);
-    border-color: var(--accent);
-  }
-
-  .book-cover {
-    width: 100%;
-    aspect-ratio: 3/4;
-    overflow: hidden;
-    background: var(--aged);
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .book-cover img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .book-cover-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    text-align: center;
-    background: var(--bg, linear-gradient(160deg, #e8dfd0, #d4c8b0));
-  }
-
-  .placeholder-title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--ink);
-    line-height: 1.6;
-    margin-bottom: 12px;
-    letter-spacing: 0.05em;
-  }
-
-  .placeholder-author {
-    font-size: 0.8rem;
-    color: var(--muted);
-    font-family: 'Noto Sans KR', sans-serif;
-  }
-
-  .book-badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background: var(--accent);
-    color: white;
-    font-size: 0.65rem;
-    padding: 3px 8px;
-    letter-spacing: 0.1em;
-    font-family: 'Noto Sans KR', sans-serif;
-  }
-
-  .book-info {
-    padding: 20px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .book-category {
-    font-size: 0.7rem;
-    color: var(--accent2);
-    letter-spacing: 0.2em;
-    font-family: 'Noto Sans KR', sans-serif;
-    font-weight: 500;
-    margin-bottom: 8px;
-    text-transform: uppercase;
-  }
-
-  .book-title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--ink);
-    line-height: 1.5;
-    margin-bottom: 6px;
-    letter-spacing: 0.03em;
-  }
-
-  .book-author {
-    font-size: 0.82rem;
-    color: var(--muted);
-    font-family: 'Noto Sans KR', sans-serif;
-    font-weight: 400;
-    margin-bottom: 14px;
-  }
-
-  .book-desc {
-    font-size: 0.85rem;
-    color: #4a3d2e;
-    line-height: 1.9;
-    font-weight: 300;
-    flex: 1;
-    margin-bottom: 16px;
-  }
-
-  .book-meta {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    padding-top: 14px;
-    border-top: 1px solid var(--aged);
-  }
-
-  .meta-tag {
-    background: var(--aged);
-    color: var(--muted);
-    font-size: 0.72rem;
-    padding: 3px 10px;
-    border-radius: 2px;
-    font-family: 'Noto Sans KR', sans-serif;
-  }
-
-  .meta-year {
-    background: rgba(139,58,15,0.08);
-    color: var(--accent);
-    font-size: 0.72rem;
-    padding: 3px 10px;
-    border-radius: 2px;
-    font-family: 'Noto Sans KR', sans-serif;
-    font-weight: 500;
-    margin-left: auto;
-  }
-
-  /* Critique banner */
-  .critique-banner {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 48px 20px;
-    text-align: center;
-  }
-
-  .critique-banner h2 {
-    font-size: 1.4rem;
-    margin-bottom: 16px;
-    color: var(--gold);
-  }
-
-  .critique-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1px;
-    max-width: 900px;
-    margin: 32px auto 0;
-    background: rgba(255,255,255,0.1);
-  }
-
-  .critique-item {
-    background: var(--ink);
-    padding: 24px 20px;
-    text-align: center;
-  }
-
-  .critique-item .num {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--gold);
-    display: block;
-    margin-bottom: 6px;
-  }
-
-  .critique-item .label {
-    font-size: 0.82rem;
-    color: rgba(247,243,236,0.65);
-    font-family: 'Noto Sans KR', sans-serif;
-    font-weight: 300;
-    letter-spacing: 0.1em;
-  }
-
-  /* Theme section */
-  .theme-section {
-    padding: 60px 20px;
-    background: var(--aged);
-    border-top: 1px solid var(--border);
-  }
-
-  .theme-grid {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-  }
-
-  .theme-card {
-    background: white;
-    border: 1px solid var(--border);
-    padding: 28px 24px;
-    border-left: 4px solid var(--accent);
-  }
-
-  .theme-icon { font-size: 2rem; margin-bottom: 12px; }
-
-  .theme-card h3 {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 10px;
-    letter-spacing: 0.05em;
-  }
-
-  .theme-card p {
-    font-size: 0.83rem;
-    color: var(--muted);
-    line-height: 1.9;
-    font-weight: 300;
-  }
-
-  /* Footer */
-  footer {
-    background: #0f0b06;
-    color: rgba(247,243,236,0.5);
-    text-align: center;
-    padding: 40px 20px;
-    font-size: 0.82rem;
-    font-family: 'Noto Sans KR', sans-serif;
-    font-weight: 300;
-    line-height: 2;
-  }
-
-  footer .disclaimer {
-    max-width: 600px;
-    margin: 0 auto 16px;
-    font-size: 0.78rem;
-    color: rgba(247,243,236,0.35);
-    line-height: 1.8;
-  }
-
-  /* Filter buttons */
-  .filter-bar {
-    max-width: 1100px;
-    margin: 0 auto 32px;
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .filter-btn {
-    border: 1px solid var(--border);
-    background: white;
-    color: var(--muted);
-    font-size: 0.8rem;
-    padding: 6px 16px;
-    cursor: pointer;
-    font-family: 'Noto Sans KR', sans-serif;
-    transition: all 0.2s;
-    letter-spacing: 0.05em;
-  }
-
-  .filter-btn:hover, .filter-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: white;
-  }
-
-  @media (max-width: 600px) {
-    header h1 { font-size: 1.8rem; }
-    .book-grid { grid-template-columns: 1fr; }
-    .section-title { font-size: 1.2rem; }
-  }
+/* ── 반응형 ── */
+@media(max-width:940px){
+  .layout{grid-template-columns:1fr;padding:32px 16px;}
+  .sidebar{order:2;}
+  .featured-card{grid-template-columns:1fr;}
+  .featured-img{min-height:200px;}
+  .post-grid{grid-template-columns:1fr;}
+  .header-nav,.header-actions{display:none;}
+  .hamburger{display:flex;}
+}
+@media(max-width:580px){
+  .hero{padding:48px 16px 40px;}
+  .form-row{grid-template-columns:1fr;}
+  .modal-hero-content{padding:20px;}
+  .modal-body{padding:24px 20px 28px;}
+  .modal-actions{padding:0 20px 24px;}
+  .modal-title{font-size:1.25rem;}
+  .contribute-section{padding:44px 16px;}
+}
 </style>
 </head>
 <body>
 
-<!-- Header -->
-<header>
-  <div class="header-badge">비주류 역사학 · 재야 사학 · 고대사 비판</div>
-  <h1>한국 <span>고대사</span> 재조명</h1>
-  <p class="header-sub">역사 · 고고학 · 인류학으로 보는 또 다른 시각</p>
-  <p class="header-desc">
-    주류 강단 사학의 식민사관을 비판하고, 고조선·고구려·홍산문화 등
-    한국 고대사의 광활한 활동 영역을 고고학적·문헌학적 근거로 재조명하는
-    비주류 역사 도서 소개 사이트입니다.
-  </p>
+<div class="reading-bar" id="readingBar"></div>
+
+<!-- 헤더 -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="#">고대사의 <em>빛</em></a>
+    <nav class="header-nav">
+      <a href="#" class="active" onclick="setTab('all',this);return false">전체</a>
+      <a href="#" onclick="setTab('고조선',this);return false">고조선·단군</a>
+      <a href="#" onclick="setTab('고구려',this);return false">고구려</a>
+      <a href="#" onclick="setTab('홍산문화',this);return false">홍산문화</a>
+      <a href="#" onclick="setTab('역사비평',this);return false">역사비평</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="다크/라이트">🌙</button>
+      <button class="btn btn-gold btn-sm" onclick="openWrite()">✏️ 글쓰기</button>
+      <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);" onclick="openSubmit()">📩 원고 제출</button>
+    </div>
+    <button class="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="setTab('all');toggleMobile();return false">전체 글</a>
+    <a href="#" onclick="setTab('고조선');toggleMobile();return false">고조선·단군</a>
+    <a href="#" onclick="setTab('고구려');toggleMobile();return false">고구려</a>
+    <a href="#" onclick="setTab('홍산문화');toggleMobile();return false">홍산문화</a>
+    <a href="#" onclick="setTab('역사비평');toggleMobile();return false">역사비평</a>
+    <div class="mobile-actions">
+      <button class="btn btn-gold btn-sm" onclick="openWrite()">✏️ 글쓰기</button>
+      <button class="btn btn-ghost btn-sm" onclick="openSubmit()">📩 원고 제출</button>
+    </div>
+  </nav>
 </header>
 
-<!-- Nav -->
-<nav>
-  <ul>
-    <li><a href="#all" class="active" onclick="filterBooks('all', this)">전체 보기</a></li>
-    <li><a href="#gojoseon" onclick="filterBooks('고조선', this)">고조선 · 단군</a></li>
-    <li><a href="#goguryeo" onclick="filterBooks('고구려', this)">고구려</a></li>
-    <li><a href="#hongsan" onclick="filterBooks('홍산문화', this)">홍산문화</a></li>
-    <li><a href="#china" onclick="filterBooks('한중관계', this)">한중 관계</a></li>
-    <li><a href="#general" onclick="filterBooks('고대국가', this)">고대 국가</a></li>
-  </ul>
-</nav>
-
-<!-- Intro -->
-<div class="intro">
-  <div class="intro-quote">
-    "역사는 승자의 기록이 아니라, 진실을 추구하는 자의 탐구여야 한다."
+<!-- 히어로 -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">비주류 역사학 · 고고학 · 인류학</div>
+    <h1>강단이 외면한<br><em>한국 고대사</em>를 찾아서</h1>
+    <p class="hero-desc">고조선·고구려·홍산문화·광개토태왕비 — 문헌과 유적이 말하는 또 다른 역사</p>
+    <div class="hero-search">
+      <input type="text" id="searchInput" placeholder="키워드로 검색..." onkeyup="if(event.key==='Enter')searchPosts()">
+      <button onclick="searchPosts()">🔍</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num" id="totalCount">5</span><span class="lbl">게시글</span></div>
+      <div class="hero-stat"><span class="num">5</span><span class="lbl">카테고리</span></div>
+      <div class="hero-stat"><span class="num">9</span><span class="lbl">참고 도서</span></div>
+    </div>
   </div>
-  <p>
-    이 사이트는 대한민국 주류 강단 사학계가 외면하거나 금기시하는 한국 고대사 연구서들을 소개합니다.
-    고조선의 광활한 영역, 고구려의 대륙 활동, 홍산문명과의 연계성, 그리고 중국의 역사 왜곡에 맞서는
-    재야·비주류 학자들의 연구 성과를 한 자리에서 만나보실 수 있습니다.
-    이 책들은 학문적 논쟁의 대상이 될 수 있으나, 역사를 다양한 시각으로 바라보는 데 도움이 됩니다.
-  </p>
-</div>
+</section>
 
-<!-- Stats -->
-<div class="critique-banner">
-  <h2>왜 비주류 역사학인가</h2>
-  <p style="color:rgba(247,243,236,0.6); font-size:0.9rem; font-weight:300; max-width:600px; margin:0 auto;">
-    주류 강단 사학이 다루지 않는 문헌·고고학적 증거들을 독립적으로 연구하는 학자들의 시각
-  </p>
-  <div class="critique-grid">
-    <div class="critique-item">
-      <span class="num">9</span>
-      <span class="label">수록 도서</span>
-    </div>
-    <div class="critique-item">
-      <span class="num">5</span>
-      <span class="label">주요 주제</span>
-    </div>
-    <div class="critique-item">
-      <span class="num">30+</span>
-      <span class="label">연구 논문</span>
-    </div>
-    <div class="critique-item">
-      <span class="num">1994~</span>
-      <span class="label">연구 시기</span>
-    </div>
+<!-- 카테고리 탭 -->
+<div class="cat-tabs">
+  <div class="cat-tabs-inner">
+    <button class="cat-tab active" onclick="setTab('all',this)">📚 전체</button>
+    <button class="cat-tab" onclick="setTab('고조선',this)">🌾 고조선·단군</button>
+    <button class="cat-tab" onclick="setTab('고구려',this)">🏯 고구려</button>
+    <button class="cat-tab" onclick="setTab('홍산문화',this)">🏺 홍산문화</button>
+    <button class="cat-tab" onclick="setTab('역사비평',this)">📜 역사비평</button>
   </div>
 </div>
 
-<!-- Books Section -->
-<div class="section" id="books">
-  <div class="section-header container">
-    <span class="section-tag">도서 목록</span>
-    <h2 class="section-title">수록 도서</h2>
-    <span class="section-count" id="bookCount">총 9권</span>
-  </div>
-
-  <div class="container">
-    <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterBooks('all', this)">전체</button>
-      <button class="filter-btn" onclick="filterBooks('고조선', this)">고조선 · 단군</button>
-      <button class="filter-btn" onclick="filterBooks('고구려', this)">고구려</button>
-      <button class="filter-btn" onclick="filterBooks('홍산문화', this)">홍산문화</button>
-      <button class="filter-btn" onclick="filterBooks('한중관계', this)">한중 관계</button>
-      <button class="filter-btn" onclick="filterBooks('고대국가', this)">고대 국가</button>
-    </div>
-  </div>
-
-  <div class="book-grid container" id="bookGrid">
-
-    <!-- Book 1 -->
-    <div class="book-card" data-category="고조선">
-      <div class="book-cover">
-        <img src="book1.jpg" alt="고조선연구" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
-        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#f0e8d8,#ddd0b8)">
-          <div class="placeholder-title">고조선연구<br>제1호</div>
-          <div class="placeholder-author">고조선학회</div>
+<!-- 메인 레이아웃 -->
+<div class="layout">
+  <main>
+    <!-- 추천 포스트 -->
+    <div class="featured-wrap" id="featuredWrap">
+      <div class="section-label">추천 글</div>
+      <div class="featured-card" onclick="openPost(0)">
+        <div class="featured-img" style="background:linear-gradient(135deg,#1c1008,#3a1a00)">
+          <img src="images/book1.jpg" alt="" onerror="this.style.display='none'">
+          <div class="featured-img-ph">🗺️</div>
+          <span class="featured-img-badge">FEATURED</span>
         </div>
-        <span class="book-badge">학술지</span>
-      </div>
-      <div class="book-info">
-        <div class="book-category">고조선 · 단군</div>
-        <div class="book-title">고조선연구 제1호</div>
-        <div class="book-author">고조선학회 편 · 지식산업사</div>
-        <div class="book-desc">
-          고조선학회가 발간한 첫 학술지. 신용하의 「고조선의 통치체제」, 윤내현의 「고대 문헌에 보이는 한국고대사의 두 가지 체계」, 복기대의 「만주지역 고고문화와 한국사의 관계」 등 주요 비주류 학자들의 연구 논문 수록.
-        </div>
-        <div class="book-meta">
-          <span class="meta-tag">학술지</span>
-          <span class="meta-tag">고고학</span>
-          <span class="meta-tag">문헌연구</span>
-          <span class="meta-year">2008</span>
+        <div class="featured-body">
+          <div class="featured-cat">고조선 · 단군</div>
+          <div class="featured-title">고조선의 강역은 어디까지였는가 — 윤내현의 대고조선론을 중심으로</div>
+          <div class="featured-excerpt">주류 사학이 고조선을 한반도 북부·요동 일부로 한정하는 근거와, 비주류 학자들이 요서·만주 전역을 포괄하는 광역 국가로 파악하는 논거를 문헌·고고학 양면에서 검토한다.</div>
+          <div class="featured-footer">
+            <div class="post-author-avatar">尹</div>
+            <div>
+              <div class="post-author-name">윤내현 연구 분석</div>
+              <div class="post-author-date">2026. 05. 12</div>
+            </div>
+            <button class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="event.stopPropagation();openPost(0)">자세히 읽기 →</button>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Book 2 -->
-    <div class="book-card" data-category="고구려">
-      <div class="book-cover">
-        <img src="book2.jpg" alt="고구려가 왜 북경에 있을까" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
-        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#e0eaf5,#c8d8ec)">
-          <div class="placeholder-title">고구려가<br>왜 북경에<br>있을까</div>
-          <div class="placeholder-author">김호림 지음</div>
-        </div>
-        <span class="book-badge">답사기</span>
+    <div class="section-label" style="margin-bottom:20px">최신 글</div>
+    <div class="post-grid" id="postGrid"></div>
+    <div class="load-more" id="loadMoreWrap" style="margin-top:32px;">
+      <button class="btn btn-ghost btn-lg" onclick="showToast('추가 포스트를 준비 중입니다.')">더 보기 ↓</button>
+    </div>
+  </main>
+
+  <!-- 사이드바 -->
+  <aside class="sidebar">
+    <div class="widget">
+      <div class="widget-head">블로그 소개</div>
+      <div class="widget-body" style="text-align:center;padding:22px 16px;">
+        <div class="profile-avatar">📚</div>
+        <div class="profile-name">한국 고대사 연구소</div>
+        <div class="profile-bio">주류 강단 사학의 경계 밖에서<br>문헌과 고고학으로 고대사를 재조명합니다.</div>
+        <button class="btn btn-outline btn-sm" style="margin:0 auto;" onclick="openSubmit()">원고 제출하기</button>
       </div>
-      <div class="book-info">
-        <div class="book-category">고구려</div>
-        <div class="book-title">고구려가 왜 북경에 있을까</div>
-        <div class="book-author">김호림 지음 · 글누림</div>
-        <div class="book-desc">
-          산해관 남쪽의 고구려 유적을 직접 답사하며 기록한 현장 보고서. 고구려의 활동 영역이 현재의 중국 화북 지방까지 미쳤다는 대륙사관의 시각에서 유적과 문헌을 재검토한다.
-        </div>
-        <div class="book-meta">
-          <span class="meta-tag">현장답사</span>
-          <span class="meta-tag">대륙사관</span>
-          <span class="meta-tag">고구려유적</span>
-          <span class="meta-year">—</span>
+    </div>
+    <div class="widget">
+      <div class="widget-head">카테고리</div>
+      <div class="widget-body" style="padding:8px 16px;">
+        <ul class="cat-list">
+          <li><a onclick="setTab('all')">전체 <span class="cat-count" id="sideCount">5</span></a></li>
+          <li><a onclick="setTab('고조선')">고조선 · 단군 <span class="cat-count">2</span></a></li>
+          <li><a onclick="setTab('고구려')">고구려 <span class="cat-count">2</span></a></li>
+          <li><a onclick="setTab('홍산문화')">홍산문화 <span class="cat-count">1</span></a></li>
+          <li><a onclick="setTab('역사비평')">역사비평 <span class="cat-count">1</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="widget">
+      <div class="widget-head">최신 글</div>
+      <div class="widget-body" id="recentWidget"></div>
+    </div>
+    <div class="widget">
+      <div class="widget-head">태그</div>
+      <div class="widget-body">
+        <div class="tag-cloud">
+          <a onclick="searchTag('고조선')">고조선</a><a onclick="searchTag('단군')">단군</a>
+          <a onclick="searchTag('고구려')">고구려</a><a onclick="searchTag('홍산문화')">홍산문화</a>
+          <a onclick="searchTag('요하문명')">요하문명</a><a onclick="searchTag('동북공정')">동북공정</a>
+          <a onclick="searchTag('광개토태왕비')">광개토태왕비</a><a onclick="searchTag('대륙사관')">대륙사관</a>
+          <a onclick="searchTag('식민사관')">식민사관</a><a onclick="searchTag('이정기')">이정기</a>
         </div>
       </div>
     </div>
-
-    <!-- Book 3 -->
-    <div class="book-card" data-category="한중관계">
-      <div class="book-cover">
-        <img src="book3.jpg" alt="중국은 역사상 한국의 일부였다" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
-        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#5a0a1a,#8b1a2a)">
-          <div class="placeholder-title" style="color:#fff">중국은 역사상<br>한국의 일부였다</div>
-          <div class="placeholder-author" style="color:rgba(255,255,255,0.7)">심백강 지음</div>
-        </div>
-        <span class="book-badge">비판서</span>
+    <div class="widget contrib-widget">
+      <div class="widget-head">다중 참여자 기여</div>
+      <div class="widget-body">
+        <p>이 블로그는 GitHub을 통해 누구나 글을 기여할 수 있습니다.</p>
+        <button class="btn btn-gold btn-sm" style="width:100%;justify-content:center;" onclick="openSubmit()">📩 원고 제출</button>
+        <div style="height:10px;"></div>
+        <button class="github-badge" style="width:100%;justify-content:center;border:none;" onclick="showGithubGuide()">⚙ GitHub 기여 가이드</button>
       </div>
-      <div class="book-info">
-        <div class="book-category">한중 관계 · 역사 왜곡 비판</div>
-        <div class="book-title">중국은 역사상 한국의 일부였다</div>
-        <div class="book-author">심백강 지음 · 바른역사</div>
-        <div class="book-desc">
-          시진핑의 "한국은 역사상 중국의 일부였다"는 망언에 대한 공개 질의서. 한족·조선족·흉노족·거란족·몽골족·여진족 등 다민족이 함께 이룬 중국의 역사 구조를 분석하며 중화주의적 역사 왜곡을 정면 반박한다.
-        </div>
-        <div class="book-meta">
-          <span class="meta-tag">역사왜곡비판</span>
-          <span class="meta-tag">동북공정</span>
-          <span class="meta-tag">한중관계</span>
-          <span class="meta-year">—</span>
+    </div>
+    <div class="widget">
+      <div class="widget-head">새 글 알림</div>
+      <div class="widget-body">
+        <p style="font-family:var(--sans);font-size:.78rem;color:var(--muted);margin-bottom:12px;line-height:1.7;">새로운 글이 올라오면 이메일로 알려드립니다.</p>
+        <div class="subscribe-form">
+          <input type="email" id="subEmail" placeholder="이메일 주소 입력">
+          <button class="btn btn-dark" style="width:100%;justify-content:center;" onclick="handleSubscribe()">구독하기</button>
         </div>
       </div>
     </div>
-
-    <!-- Book 4 -->
-    <div class="book-card" data-category="고구려">
-      <div class="book-cover">
-        <img src="book4.jpg" alt="제3의 고구려" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
-        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#1a1a1a,#2e2e2e)">
-          <div class="placeholder-title" style="color:#e8e0cc">제3의 고구려</div>
-          <div class="placeholder-author" style="color:rgba(232,224,204,0.7)">지배선 지음</div>
-        </div>
-        <span class="book-badge">역사서</span>
-      </div>
-      <div class="book-info">
-        <div class="book-category">고구려 · 대륙사</div>
-        <div class="book-title">제3의 고구려</div>
-        <div class="book-author">지배선 지음 · 청년정신</div>
-        <div class="book-desc">
-          이정기(李正己)와 제나라 60년사를 조명한 역작. 9세기 초 산동(山東) 반도에 할거했던 고구려계 이정기 세력의 역사를 통해 고구려가 멸망 이후에도 대륙에서 지속된 '제3의 고구려'를 규명한다.
-        </div>
-        <div class="book-meta">
-          <span class="meta-tag">이정기</span>
-          <span class="meta-tag">제나라</span>
-          <span class="meta-tag">대륙고구려</span>
-          <span class="meta-year">—</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Book 5 -->
-    <div class="book-card" data-category="고조선">
-      <div class="book-cover">
-        <img src="book5.jpg" alt="단군과 고조선에 관한 연구론문집" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
-        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#f5f0e8,#e8e0cc)">
-          <div class="placeholder-title">단군과 고조선에<br>관한 연구론문집</div>
-          <div class="placeholder-author">白山資料院</div>
-        </div>
-        <span class="book-badge">논문집</span>
-      </div>
-      <div class="book-info">
-        <div class="book-category">고조선 · 단군</div>
-        <div class="book-title">단군과 고조선에 관한 연구론문집</div>
-        <div class="book-author">백산자료원(白山資料院) 편</div>
-        <div class="book-desc">
-          1994년 백산자료원이 편집·발간한 단군 및 고조선 연구 논문 모음집. 한국 고대사에서 단군 신화의 역사적 실체와 고조선의 시간적·공간적 범위를 다양한 시각으로 검토한 연구자들의 논문을 집대성.
-        </div>
-        <div class="book-meta">
-          <span class="meta-tag">논문집</span>
-          <span class="meta-tag">단군</span>
-          <span class="meta-tag">고조선실체</span>
-          <span class="meta-year">1994</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Book 6 -->
-    <div class="book-card" data-category="홍산문화">
-      <div class="book-cover">
-        <img src="book6.jpg" alt="홍산문화의 이해" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
-        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#f5f5f5,#e8e8e8)">
-          <div class="placeholder-title">홍산문화의<br>이해<br>紅山文化</div>
-          <div class="placeholder-author">복기대 지음</div>
-        </div>
-        <span class="book-badge">학술서</span>
-      </div>
-      <div class="book-info">
-        <div class="book-category">홍산문화 · 한국·중국 문명 기원</div>
-        <div class="book-title">홍산문화의 이해 (紅山文化)</div>
-        <div class="book-author">복기대 지음 · 우리역사연구재단</div>
-        <div class="book-desc">
-          내몽골 홍산(紅山) 지역의 신석기~청동기 문화가 한국과 중국 문명의 공통 기원임을 고고학적 관점에서 분석. 요하문명론과의 연계 속에서 한민족 문화의 뿌리를 재조명하는 전문 학술서.
-        </div>
-        <div class="book-meta">
-          <span class="meta-tag">홍산문명</span>
-          <span class="meta-tag">요하문명</span>
-          <span class="meta-tag">고고학</span>
-          <span class="meta-year">—</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Book 7 -->
-    <div class="book-card" data-category="고조선">
-      <div class="book-cover">
-        <img src="book7.jpg" alt="환단고기" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
-        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#f7f3ec,#ede5d5)">
-          <div class="placeholder-title">환단고기<br>桓檀古記</div>
-          <div class="placeholder-author">이기동·정창건 역해</div>
-        </div>
-        <span class="book-badge">고전</span>
-      </div>
-      <div class="book-info">
-        <div class="book-category">고조선 · 상고사 · 철학</div>
-        <div class="book-title">환단고기 (桓檀古記)</div>
-        <div class="book-author">이기동·정창건 역해 · 도서출판 행촌</div>
-        <div class="book-desc">
-          환단고기의 철학과 사상을 전면 재해석한 역해본. 『삼성기』·『단군세기』·『북부여기』·『태백일사』를 담은 환단고기를 한국 상고사의 핵심 사료로서 재조명. 진위 논란과 별개로 한국 민족사 인식의 원형을 담은 텍스트.
-        </div>
-        <div class="book-meta">
-          <span class="meta-tag">환단고기</span>
-          <span class="meta-tag">상고사</span>
-          <span class="meta-tag">역해</span>
-          <span class="meta-year">—</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Book 8 -->
-    <div class="book-card" data-category="고구려">
-      <div class="book-cover">
-        <img src="book8.jpg" alt="광개토태왕비 연구" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
-        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#f5f0e0,#e8e0c0)">
-          <div class="placeholder-title" style="font-size:0.9rem">廣開土境<br>平安好太王碑<br>연구</div>
-          <div class="placeholder-author">黎(Li)민족사연구회</div>
-        </div>
-        <span class="book-badge">비문연구</span>
-      </div>
-      <div class="book-info">
-        <div class="book-category">고구려 · 광개토태왕비</div>
-        <div class="book-title">廣開土境平安好太王碑 연구</div>
-        <div class="book-author">黎(Li)민족사연구회</div>
-        <div class="book-desc">
-          온고지신(溫故知新)·도고지신(道古知新)의 방법론으로 광개토태왕비를 재해석. 서화정성(西華頂城)에서 서나벌(徐那伐·경주)까지 동이고구리 영역을 지도로 재구성. 중국·일본의 비문 변조설을 정면 비판.
-        </div>
-        <div class="book-meta">
-          <span class="meta-tag">광개토태왕비</span>
-          <span class="meta-tag">비문연구</span>
-          <span class="meta-tag">영토비판</span>
-          <span class="meta-year">—</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Book 9 -->
-    <div class="book-card" data-category="고대국가">
-      <div class="book-cover">
-        <img src="book9.jpg" alt="우리 고대 국가 위치를 찾다" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
-        <div class="book-cover-placeholder" style="display:none; --bg:linear-gradient(160deg,#d4b870,#b89040)">
-          <div class="placeholder-title">우리 고대 국가<br>위치를 찾다<br>제1권</div>
-          <div class="placeholder-author">전우성 지음</div>
-        </div>
-        <span class="book-badge">전10권 시리즈</span>
-      </div>
-      <div class="book-info">
-        <div class="book-category">고대 국가 · 영토 재고증</div>
-        <div class="book-title">우리 고대 국가 위치를 찾다 제1권</div>
-        <div class="book-author">전우성 지음 · 한솜미디어 (전 10권)</div>
-        <div class="book-desc">
-          한국·중국 정사 기록을 근거로 고구려·백제·신라의 실제 위치를 재비정(再比定). 주류 강단 사학계 '젊은 역사학자 모임'의 「욕망 너머의 한국 고대사」를 비판·반론하며, 요서백제·대륙신라 등 대륙사관을 체계적으로 논증.
-        </div>
-        <div class="book-meta">
-          <span class="meta-tag">대륙사관</span>
-          <span class="meta-tag">영토비정</span>
-          <span class="meta-tag">삼국사</span>
-          <span class="meta-year">—</span>
-        </div>
-      </div>
-    </div>
-
-  </div>
+  </aside>
 </div>
 
-<!-- Themes -->
-<div class="theme-section">
-  <div class="section-header container" style="margin-bottom:32px">
-    <span class="section-tag">주요 쟁점</span>
-    <h2 class="section-title">비주류 역사학의 핵심 주제</h2>
+<!-- 기여하기 섹션 -->
+<section class="contribute-section">
+  <div class="hero-badge" style="margin-bottom:20px;">OPEN CONTRIBUTION</div>
+  <h2>함께 쓰는 <em>역사</em></h2>
+  <p>누구나 이 블로그에 글을 기여할 수 있습니다. GitHub Pull Request 또는 원고 제출 양식을 통해 참여하세요.</p>
+  <div class="contribute-btns">
+    <button class="btn btn-gold btn-lg" onclick="openSubmit()">📩 원고 제출하기</button>
+    <button class="btn btn-lg" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.3);" onclick="showGithubGuide()">⚙ GitHub 기여 방법</button>
   </div>
-  <div class="theme-grid container">
-    <div class="theme-card">
-      <div class="theme-icon">🗺️</div>
-      <h3>고조선의 강역 문제</h3>
-      <p>주류 사학은 고조선을 한반도 북부와 요동 일부로 한정하지만, 비주류에서는 요서·만주 전역을 포괄하는 광역 국가로 파악한다.</p>
-    </div>
-    <div class="theme-card">
-      <div class="theme-icon">🏯</div>
-      <h3>고구려의 대륙 활동</h3>
-      <p>산동반도·화북 지역의 유적과 이정기 세력의 사례를 통해 고구려 문명권이 현재의 중국 영내 깊숙이 존재했음을 논증한다.</p>
-    </div>
-    <div class="theme-card">
-      <div class="theme-icon">🏺</div>
-      <h3>홍산문화와 한민족</h3>
-      <p>기원전 4500~3000년 요하 유역 홍산문화를 한민족 원류 문명과 연결 짓는 고고학적 연구. 중국 문명의 단일 기원설에 도전한다.</p>
-    </div>
-    <div class="theme-card">
-      <div class="theme-icon">📜</div>
-      <h3>식민사관 비판</h3>
-      <p>일제강점기 조선총독부 주도의 역사 축소·왜곡이 현재 강단 사학에 그대로 계승되고 있다는 비판적 시각을 제시한다.</p>
-    </div>
-    <div class="theme-card">
-      <div class="theme-icon">🇨🇳</div>
-      <h3>동북공정 반박</h3>
-      <p>중국의 동북공정(東北工程)이 고구려·발해를 중국사로 편입하려는 정치적 시도임을 문헌·고고학 양면에서 반박한다.</p>
-    </div>
+  <div class="contribute-steps">
+    <div class="step-card"><span class="step-num">01</span><h4>원고 작성</h4><p>역사·고고학·인류학 관련 연구 내용을 자유 형식으로 작성합니다.</p></div>
+    <div class="step-card"><span class="step-num">02</span><h4>제출 또는 PR</h4><p>양식으로 직접 제출하거나 GitHub에서 Pull Request를 올립니다.</p></div>
+    <div class="step-card"><span class="step-num">03</span><h4>검토 및 게재</h4><p>편집진이 검토 후 블로그에 게재하고 기여자를 표시합니다.</p></div>
+    <div class="step-card"><span class="step-num">04</span><h4>공유</h4><p>카카오톡·SNS를 통해 더 많은 독자와 연구 성과를 나눕니다.</p></div>
   </div>
-</div>
+</section>
 
-<!-- Footer -->
+<!-- 푸터 -->
 <footer>
-  <p class="disclaimer">
-    이 사이트에서 소개하는 도서들은 한국 학술계 내 비주류·재야 역사학의 시각을 담고 있으며,
-    일부 주장은 학문적 검증과 논쟁의 대상이 될 수 있습니다.
-    다양한 역사 해석의 존재를 알리고 독자적 판단을 돕기 위한 목적으로 운영됩니다.
-  </p>
-  <p>한국 고대사 재조명 도서관 &nbsp;|&nbsp; 이미지를 book1.jpg ~ book9.jpg 파일명으로 교체하시면 표지가 표시됩니다.</p>
+  <div class="footer-logo">고대사의 <em>빛</em></div>
+  <p>비주류·재야 역사학의 시각을 소개하는 독립 연구 블로그<br>일부 주장은 학문적 논쟁의 대상이 될 수 있습니다.</p>
+  <div class="footer-links">
+    <a onclick="setTab('all')">홈</a>
+    <a onclick="setTab('고조선')">고조선</a>
+    <a onclick="setTab('고구려')">고구려</a>
+    <a onclick="openSubmit()">원고 제출</a>
+    <a onclick="showGithubGuide()">GitHub 기여</a>
+  </div>
+  <div class="footer-copy">© 2026 고대사의 빛. 오픈 콘텐츠 — 출처 표기 후 자유 공유.</div>
 </footer>
 
+<!-- 맨위로 / FAB -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button class="fab" onclick="openWrite()" title="새 글 쓰기">✏</button>
+
+<!-- 포스트 읽기 모달 -->
+<div class="modal-overlay" id="postModal" onclick="if(event.target===this)closeModal('postModal')">
+  <div class="modal">
+    <button class="modal-close-btn" onclick="closeModal('postModal')">×</button>
+    <div class="modal-hero" id="modalHero">
+      <img id="modalHeroImg" src="" alt="" style="display:none">
+      <div class="modal-hero-ph" id="modalHeroPh"></div>
+      <div class="modal-hero-overlay"></div>
+      <div class="modal-hero-content">
+        <div class="modal-cat-badge" id="modalCat"></div>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-meta-row" id="modalMeta"></div>
+      </div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm" onclick="copyLink()">🔗 링크 복사</button>
+      <button class="btn btn-ghost btn-sm" onclick="shareKakao()">💬 카카오 공유</button>
+      <button class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="closeModal('postModal')">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 글쓰기 패널 -->
+<div class="write-overlay" id="writePanel" onclick="if(event.target===this)closeModal('writePanel')">
+  <div class="write-panel">
+    <div class="write-header">
+      <h3>✏ 새 글 작성</h3>
+      <button class="write-close" onclick="closeModal('writePanel')">×</button>
+    </div>
+    <div class="write-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">제목 *</label>
+          <input class="form-input" id="wTitle" placeholder="글 제목" type="text">
+        </div>
+        <div class="form-group">
+          <label class="form-label">카테고리 *</label>
+          <select class="form-input" id="wCat">
+            <option value="">선택하세요</option>
+            <option value="고조선">고조선·단군</option>
+            <option value="고구려">고구려</option>
+            <option value="홍산문화">홍산문화</option>
+            <option value="역사비평">역사비평</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">썸네일 이미지 (선택 — 책 사진을 여기에 올리세요)</label>
+        <div class="img-upload-area" onclick="document.getElementById('wImgInput').click()">
+          <input type="file" id="wImgInput" accept="image/*" style="display:none" onchange="previewImg(this)">
+          <div id="wImgPreview">
+            <div style="font-size:2rem;margin-bottom:8px;">📷</div>
+            <div style="font-family:var(--sans);font-size:.8rem;color:var(--muted);">클릭하여 이미지 선택</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">요약 *</label>
+        <input class="form-input" id="wExcerpt" placeholder="글 요약 (카드에 표시됩니다)" type="text">
+      </div>
+      <div class="form-group">
+        <label class="form-label">본문 * (단락은 빈 줄로 구분)</label>
+        <textarea class="form-input form-textarea" id="wBody" placeholder="본문 내용을 입력하세요."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">태그 (쉼표 구분)</label>
+          <input class="form-input" id="wTags" placeholder="고조선, 단군, 고고학" type="text">
+        </div>
+        <div class="form-group">
+          <label class="form-label">작성자</label>
+          <input class="form-input" id="wAuthor" placeholder="이름 또는 익명" type="text">
+        </div>
+      </div>
+    </div>
+    <div class="write-footer">
+      <button class="btn btn-ghost" onclick="closeModal('writePanel')">취소</button>
+      <button class="btn btn-primary" onclick="submitPost()">게시하기 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- 원고 제출 패널 -->
+<div class="submit-overlay" id="submitPanel" onclick="if(event.target===this)closeModal('submitPanel')">
+  <div class="write-panel" style="max-width:540px;">
+    <div class="write-header">
+      <h3>📩 원고 제출 (검토 후 게재)</h3>
+      <button class="write-close" onclick="closeModal('submitPanel')">×</button>
+    </div>
+    <div class="write-body">
+      <div style="font-family:var(--sans);font-size:.83rem;color:var(--muted);line-height:1.8;margin-bottom:20px;padding:12px 16px;background:var(--bg);border-left:3px solid var(--gold);border-radius:var(--radius);">
+        제출된 원고는 편집진 검토 후 게재 여부를 이메일로 안내해 드립니다.
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">이름 *</label><input class="form-input" id="sName" placeholder="성함 또는 필명" type="text"></div>
+        <div class="form-group"><label class="form-label">이메일 *</label><input class="form-input" id="sEmail" placeholder="회신받으실 이메일" type="email"></div>
+      </div>
+      <div class="form-group"><label class="form-label">제목 *</label><input class="form-input" id="sTitle" placeholder="원고 제목" type="text"></div>
+      <div class="form-group">
+        <label class="form-label">카테고리</label>
+        <select class="form-input" id="sCat">
+          <option>고조선·단군</option><option>고구려</option><option>홍산문화</option><option>역사비평</option><option>기타</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">원고 내용 *</label><textarea class="form-input form-textarea" id="sBody" style="min-height:160px;" placeholder="원고 내용을 입력하거나 요약을 적어주세요."></textarea></div>
+    </div>
+    <div class="write-footer">
+      <button class="btn btn-ghost" onclick="closeModal('submitPanel')">취소</button>
+      <button class="btn btn-primary" onclick="submitContrib()">제출하기 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- GitHub 가이드 모달 -->
+<div class="modal-overlay" id="githubModal" onclick="if(event.target===this)closeModal('githubModal')">
+  <div class="modal">
+    <button class="modal-close-btn" onclick="closeModal('githubModal')">×</button>
+    <div style="background:var(--ink);padding:32px 36px;border-radius:var(--radius) var(--radius) 0 0;">
+      <div style="color:var(--gold);font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;margin-bottom:12px;">GITHUB CONTRIBUTION GUIDE</div>
+      <div style="color:#fff;font-size:1.4rem;font-weight:700;">다중 참여자 기여 방법</div>
+    </div>
+    <div class="modal-body" style="font-family:var(--sans);">
+      <h3>방법 1 — GitHub Pull Request (직접 기여)</h3>
+      <p>GitHub 계정이 있는 경우 저장소를 Fork하여 직접 글을 추가할 수 있습니다.</p>
+      <div style="background:var(--bg);border:1px solid var(--border);padding:16px 20px;border-radius:var(--radius);font-family:monospace;font-size:.82rem;line-height:2.2;color:var(--ink);">
+        # 1. 저장소 Fork 후 Clone<br>
+        git clone https://github.com/사용자명/고대사블로그.git<br><br>
+        # 2. 새 브랜치 생성<br>
+        git checkout -b post/새글제목<br><br>
+        # 3. index.html 수정 후 커밋<br>
+        git add .<br>
+        git commit -m "Add: 글 제목"<br>
+        git push origin post/새글제목<br><br>
+        # 4. GitHub에서 Pull Request 생성
+      </div>
+      <h3>방법 2 — 원고 제출 양식</h3>
+      <p>GitHub 계정 없이도 원고 제출 양식을 통해 기여할 수 있습니다. 편집진이 대신 업로드합니다.</p>
+      <h3>방법 3 — Collaborator 등록</h3>
+      <p>자주 기여하실 분은 GitHub 저장소 Collaborator로 등록하면 직접 push 권한이 부여됩니다. 이메일로 문의해 주세요.</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm" onclick="copyLink()">🔗 블로그 URL 복사</button>
+      <button class="btn btn-primary btn-sm" onclick="openSubmit();closeModal('githubModal')">📩 원고 제출로 이동</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-  function filterBooks(category, el) {
-    // Nav/filter button active state
-    document.querySelectorAll('.filter-btn, nav a').forEach(b => b.classList.remove('active'));
-    if (el) el.classList.add('active');
-
-    const cards = document.querySelectorAll('.book-card');
-    let count = 0;
-    cards.forEach(card => {
-      const match = category === 'all' || card.dataset.category === category;
-      card.style.display = match ? '' : 'none';
-      if (match) count++;
-    });
-    document.getElementById('bookCount').textContent = `총 ${count}권`;
-    return false;
+// ── 포스트 데이터 ──
+const defaultPosts = [
+  { id:1, cat:'고구려', emoji:'🏯', bg:'linear-gradient(135deg,#0d1b3e,#1a2a5e)', catColor:'#1a3a7e', img:'images/book4.jpg',
+    title:'이정기와 제나라 — 산동에 세워진 제3의 고구려',
+    excerpt:'고구려 멸망 이후에도 고구려계 이정기 세력이 산동반도에서 60년간 독자 정권을 유지했다는 사실을 살핀다.',
+    tags:['이정기','제나라','대륙고구려'], author:'편집부', date:'2026.05.10', read:'8분',
+    body:`<p>668년 고구려가 멸망한 뒤, 고구려계 이정기(李正己, 732~781)는 당(唐)의 절도사로 부임한 뒤 산동·하남 일대를 사실상 독립 세력권으로 만들었다.</p><h3>이정기의 등장</h3><p>그의 아들·손자까지 4대에 걸쳐 약 60년간 지속된 이 정권을 지배선은 '제3의 고구려'로 명명했다.</p><blockquote>"제1의 고구려는 만주·한반도의 고구려이고, 제2는 대조영의 발해라면, 제3은 이정기의 제나라(齊)다."</blockquote><h3>역사적 의미</h3><p>이 사례는 고구려 문명권이 멸망 이후에도 중원 한복판에서 수십 년간 명맥을 이었음을 보여준다. 동북공정이 고구려를 중국의 지방 정권으로 규정하는 논리에 정면으로 반박하는 역사적 사례다.</p>`
+  },
+  { id:2, cat:'홍산문화', emoji:'🏺', bg:'linear-gradient(135deg,#2a2015,#3e3020)', catColor:'#2d5016', img:'images/book6.jpg',
+    title:'홍산문화(紅山文化)는 한민족의 원류 문명인가',
+    excerpt:'기원전 4500~3000년 요하 유역에서 꽃핀 홍산문화와 한민족 상고 신앙의 연관성을 복기대의 연구를 중심으로 분석한다.',
+    tags:['홍산문명','요하문명','고고학'], author:'편집부', date:'2026.05.06', read:'10분',
+    body:`<p>1980년대 중국 내몽골에서 본격 발굴된 홍산문화는 기원전 4500~3000년경에 번성한 문명으로, 황하 문명보다 최소 1,000년 앞선 고도의 예제(禮制)를 갖추었다.</p><h3>옥(玉) 문명과 한민족</h3><p>홍산문화의 핵심 유물인 옥룡(玉龍)·옥웅(玉熊) 등은 이후 한반도 청동기 문화와 유사한 형태로 나타난다. 복기대는 홍산의 여신묘(女神廟)와 제단 구조가 단군 신화의 신앙 체계와 연결된다고 분석한다.</p><blockquote>"홍산문화는 중화문명의 뿌리가 아니라, 동이(東夷) 계통 문명의 뿌리다."</blockquote><h3>중국의 역사 편입 시도</h3><p>중국은 홍산문화를 '중화문명 5,000년'의 증거로 자국 역사에 편입했지만, 홍산 지역은 역사적으로 중원 한족의 생활권 밖이었다는 반론이 지속된다.</p>`
+  },
+  { id:3, cat:'역사비평', emoji:'📜', bg:'linear-gradient(135deg,#5a0a1a,#8b1a2a)', catColor:'#7a2010', img:'images/book3.jpg',
+    title:'동북공정과 시진핑의 역사 망언 — 심백강의 반론',
+    excerpt:"시진핑의 '한국은 역사상 중국의 일부'발언을 심백강이 역발상 논리로 정면 반박한 연구를 살펴본다.",
+    tags:['동북공정','역사왜곡','심백강'], author:'편집부', date:'2026.04.28', read:'12분',
+    body:`<p>2017년 시진핑은 "한국은 역사상 중국의 일부였다"고 발언했다. 심백강은 저서 『중국은 역사상 한국의 일부였다』에서 역발상 논리로 반격했다.</p><h3>심백강의 반박</h3><p>오늘날의 중국은 한족만의 나라가 아니라, 조선족·흉노족·돌궐족·거란족·몽골족·여진족 등 수많은 민족의 공동 산물이라는 것이다.</p><blockquote>"따라서 역사상의 중국은 조선족의 나라도 한족의 나라도 아니며, 이들 민족이 함께 어울려 이룩한 나라다."</blockquote><h3>동북공정의 논리 구조 비판</h3><p>2002년 시작된 동북공정은 만주 지역 모든 고대 국가를 중국 지방 정권으로 편입하려 한다. 이 논리대로라면 몽골의 원(元)나라도, 만주족의 청(淸)나라도 지방 정권이 되어야 한다는 모순이 생긴다.</p>`
+  },
+  { id:4, cat:'고구려', emoji:'⚔️', bg:'linear-gradient(135deg,#1a1a1a,#2e2e2e)', catColor:'#1a3a7e', img:'images/book8.jpg',
+    title:'광개토태왕비 변조설 — 일본 참모본부와 석회 도포 의혹',
+    excerpt:'19세기 말 일본 참모본부가 탁본을 입수하는 과정에서 비문 일부를 석회로 수정했다는 의혹과 최신 재분석 결과를 검토한다.',
+    tags:['광개토태왕비','비문변조','임나일본부'], author:'편집부', date:'2026.04.15', read:'9분',
+    body:`<p>414년 건립된 광개토태왕비에 대해, 재일 사학자 이진희는 1972년 비문 일부가 석회로 수정되었다는 '석회도포설'을 제기했다.</p><h3>변조 의혹의 발단</h3><p>1880년대 일본 참모본부 소속 사카와 카게노부(酒匂景信)가 탁본을 입수했고, 공개된 내용에 왜(倭)의 한반도 지배를 암시하는 내용이 포함되어 임나일본부설의 근거로 활용되었다.</p><blockquote>"원래 비문의 주어가 고구려 군대임에도, 석회 수정을 통해 왜군의 활동처럼 읽히도록 변조되었다."</blockquote><h3>黎민족사연구회의 재분석</h3><p>黎(Li)민족사연구회는 비문 전체를 원점에서 재해석하여, 광개토태왕의 실제 영토가 산해관 남쪽까지 미쳤음을 논증했다.</p>`
+  },
+  { id:5, cat:'고조선', emoji:'🌾', bg:'linear-gradient(135deg,#2a2010,#3a3018)', catColor:'#3a5a10', img:'images/book5.jpg',
+    title:'단군은 신화인가 역사인가 — 전통 시대의 단군묘 인식',
+    excerpt:'조선 시대까지 실존 역사 인물로 받아들여진 단군이 일제강점기 이후 신화 속 존재로 격하된 과정을 추적한다.',
+    tags:['단군','단군묘','식민사관'], author:'편집부', date:'2026.04.02', read:'7분',
+    body:`<p>조선 시대 지식인들은 단군을 신화 속 인물이 아닌, 실존했던 한민족의 시조로 받아들였다. 평양 인근의 단군묘는 조선 왕조가 공식적으로 제사를 지낸 역사적 성소였다.</p><h3>일제강점기의 신화화</h3><p>단군이 '신화 속 인물'로 격하된 것은 일제강점기 이후다. 조선총독부는 한국인의 역사적 정체성을 약화시키기 위해 단군을 신화적 존재로 서술했고, 이 시각이 광복 이후 강단 사학에 계승되었다.</p><blockquote>"고려 시대 이승휴의 제왕운기, 이규보의 동국이상국집 모두 단군을 실존 역사 인물로 서술하고 있다."</blockquote><h3>김성환의 연구</h3><p>고조선학회 소속 김성환은 고려·조선 시대 문헌에서 단군묘 관련 기록을 체계적으로 수집·분석하여, 전통 시대의 단군 인식이 얼마나 역사적이었는지를 논증했다.</p>`
   }
+];
 
-  // Sync nav and filter buttons
-  document.querySelectorAll('nav a').forEach(a => {
-    a.addEventListener('click', e => {
-      e.preventDefault();
-      document.querySelectorAll('nav a').forEach(x => x.classList.remove('active'));
-      a.classList.add('active');
-    });
+let userPosts = [];
+try { userPosts = JSON.parse(localStorage.getItem('blogPosts')||'[]'); } catch(e){}
+let allPosts = [...userPosts, ...defaultPosts];
+let currentFilter = 'all';
+let imgBase64 = '';
+
+// ── 렌더링 ──
+function renderPosts(filter='all', query='') {
+  const grid = document.getElementById('postGrid');
+  const featuredWrap = document.getElementById('featuredWrap');
+  grid.innerHTML = '';
+  const catColors = {고조선:'#3a5a10',고구려:'#1a3a7e',홍산문화:'#2d5016',역사비평:'#7a2010'};
+
+  let list = allPosts.filter(p => {
+    const mc = filter==='all' || p.cat===filter;
+    const mq = !query || p.title.includes(query)||p.excerpt.includes(query)||(p.tags||[]).some(t=>t.includes(query));
+    return mc && mq;
   });
+
+  featuredWrap.style.display = (filter==='all'&&!query) ? '' : 'none';
+  document.getElementById('totalCount').textContent = list.length;
+  document.getElementById('sideCount').textContent = allPosts.length;
+
+  list.forEach((p, i) => {
+    const c = catColors[p.cat]||'#555';
+    const tags = (p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
+    const art = document.createElement('article');
+    art.className = 'post-card';
+    art.dataset.cat = p.cat;
+    art.onclick = () => openPostByData(p);
+    art.innerHTML = `
+      <div class="post-card-img" style="background:${p.bg||'#222'}">
+        <img src="${p.img||''}" alt="" onerror="this.style.display='none'">
+        <div class="post-card-img-ph" style="background:${p.bg||'#222'}">${p.emoji||'📖'}</div>
+        <span class="post-card-cat" style="background:${c}">${p.cat}</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-card-title">${p.title}</div>
+        <div class="post-card-excerpt">${p.excerpt}</div>
+        <div class="post-tags-row">${tags}</div>
+        <div class="post-card-footer">
+          <div class="post-card-meta">
+            <span>📅 ${p.date}</span>
+            <span>⏱ ${p.read||'5분'}</span>
+            ${p.author?`<span>✍ ${p.author}</span>`:''}
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();openPostByData(allPosts.find(x=>x.id===${p.id}))">읽기 →</button>
+        </div>
+      </div>`;
+    grid.appendChild(art);
+  });
+  renderRecent();
+}
+
+function renderRecent() {
+  const el = document.getElementById('recentWidget');
+  el.innerHTML = `<ul class="recent-list">${allPosts.slice(0,4).map((p,i)=>`
+    <li class="recent-item" onclick="openPostByData(allPosts[${i}])">
+      <div class="recent-num">0${i+1}</div>
+      <div><div class="recent-title">${p.title}</div><div class="recent-date">${p.date}</div></div>
+    </li>`).join('')}</ul>`;
+}
+
+// ── 탭/검색 ──
+function setTab(cat, el) {
+  currentFilter = cat;
+  document.querySelectorAll('.cat-tab,.header-nav a').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('searchInput').value='';
+  renderPosts(cat);
+  const tabs = document.querySelector('.cat-tabs');
+  if(tabs) window.scrollTo({top:tabs.offsetTop-62,behavior:'smooth'});
+}
+function searchPosts() { renderPosts(currentFilter, document.getElementById('searchInput').value.trim()); }
+function searchTag(tag) { document.getElementById('searchInput').value=tag; searchPosts(); window.scrollTo({top:document.querySelector('.cat-tabs').offsetTop-62,behavior:'smooth'}); }
+
+// ── 포스트 모달 ──
+function openPost(idx) { openPostByData(defaultPosts[idx]); }
+function openPostByData(p) {
+  if(!p) return;
+  const heroImg = document.getElementById('modalHeroImg');
+  const heroPh  = document.getElementById('modalHeroPh');
+  const hero    = document.getElementById('modalHero');
+  hero.style.background = p.bg||'#1a1208';
+  heroPh.style.background = p.bg||'#1a1208';
+  heroPh.textContent = p.emoji||'📖';
+  if(p.img){ heroImg.src=p.img; heroImg.style.display=''; heroImg.onerror=()=>{heroImg.style.display='none';}; }
+  else heroImg.style.display='none';
+  const catColors={고조선:'#3a5a10',고구려:'#1a3a7e',홍산문화:'#2d5016',역사비평:'#8b3a0f'};
+  const badge=document.getElementById('modalCat');
+  badge.textContent=p.cat; badge.style.background=catColors[p.cat]||'#555';
+  document.getElementById('modalTitle').textContent=p.title;
+  document.getElementById('modalMeta').innerHTML=`<span>📅 ${p.date}</span><span>⏱ ${p.read||'5분'}</span>${p.author?`<span>✍ ${p.author}</span>`:''}`;
+  document.getElementById('modalBody').innerHTML=p.body||'';
+  document.getElementById('postModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+// ── 패널 열기/닫기 ──
+function openWrite() { closeAll(); document.getElementById('writePanel').classList.add('open'); document.body.style.overflow='hidden'; }
+function openSubmit() { closeAll(); document.getElementById('submitPanel').classList.add('open'); document.body.style.overflow='hidden'; }
+function showGithubGuide() { document.getElementById('githubModal').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+function closeAll() { ['postModal','writePanel','submitPanel','githubModal'].forEach(closeModal); }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeAll(); });
+
+// ── 이미지 업로드 ──
+function previewImg(input) {
+  if(!input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    imgBase64 = e.target.result;
+    document.getElementById('wImgPreview').innerHTML = `<img class="img-preview-box" src="${imgBase64}" style="max-height:140px;margin:0 auto;display:block;border-radius:4px;">`;
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+// ── 글 게시 ──
+function submitPost() {
+  const title=document.getElementById('wTitle').value.trim();
+  const cat=document.getElementById('wCat').value;
+  const excerpt=document.getElementById('wExcerpt').value.trim();
+  const body=document.getElementById('wBody').value.trim();
+  if(!title||!cat||!excerpt||!body){ showToast('❗ 필수 항목을 모두 입력해 주세요.'); return; }
+  const tags=document.getElementById('wTags').value.split(',').map(t=>t.trim()).filter(Boolean);
+  const author=document.getElementById('wAuthor').value.trim()||'익명';
+  const now=new Date();
+  const date=`${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
+  const post={ id:Date.now(), cat, emoji:'📝', bg:'linear-gradient(135deg,#1a1a1a,#2a2a2a)', catColor:'#555',
+    img:imgBase64||'', title, excerpt, tags, author, date, read:'5분',
+    body:body.split('\n\n').map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('') };
+  userPosts.unshift(post);
+  try{ localStorage.setItem('blogPosts', JSON.stringify(userPosts)); }catch(e){}
+  allPosts=[...userPosts,...defaultPosts];
+  renderPosts(currentFilter);
+  closeModal('writePanel');
+  imgBase64='';
+  document.getElementById('wImgPreview').innerHTML='<div style="font-size:2rem;margin-bottom:8px;">📷</div><div style="font-family:var(--sans);font-size:.8rem;color:var(--muted);">클릭하여 이미지 선택</div>';
+  ['wTitle','wExcerpt','wBody','wTags','wAuthor'].forEach(id=>document.getElementById(id).value='');
+  showToast('✅ 글이 게시되었습니다!');
+}
+
+// ── 원고 제출 ──
+function submitContrib() {
+  const name=document.getElementById('sName').value.trim();
+  const email=document.getElementById('sEmail').value.trim();
+  const title=document.getElementById('sTitle').value.trim();
+  const body=document.getElementById('sBody').value.trim();
+  if(!name||!email||!title||!body){ showToast('❗ 필수 항목을 모두 입력해 주세요.'); return; }
+  const cat=document.getElementById('sCat').value;
+  window.location.href=`mailto:ravenflying001@gmail.com?subject=${encodeURIComponent('[원고제출] '+title)}&body=${encodeURIComponent('이름: '+name+'\n이메일: '+email+'\n카테고리: '+cat+'\n\n'+body)}`;
+  closeModal('submitPanel');
+  showToast('📩 메일 앱이 열립니다. 전송해 주세요!');
+}
+
+// ── 공유 ──
+function copyLink() { try{ navigator.clipboard.writeText(window.location.href).then(()=>showToast('🔗 링크가 복사되었습니다!')); }catch(e){ showToast('주소창의 URL을 복사해 주세요.'); } }
+function shareKakao() { showToast('💬 카카오톡에서 이 페이지 URL을 붙여넣어 공유하세요!'); }
+
+// ── 구독 ──
+function handleSubscribe() {
+  const v=document.getElementById('subEmail').value;
+  if(v&&v.includes('@')){ showToast('✅ 구독이 완료되었습니다!'); document.getElementById('subEmail').value=''; }
+  else showToast('❗ 올바른 이메일을 입력해 주세요.');
+}
+
+// ── 다크모드 ──
+function toggleTheme() {
+  const d=document.documentElement.dataset.theme==='dark';
+  document.documentElement.dataset.theme=d?'light':'dark';
+  document.getElementById('themeBtn').textContent=d?'🌙':'☀️';
+  localStorage.setItem('theme',document.documentElement.dataset.theme);
+}
+(()=>{ const t=localStorage.getItem('theme'); if(t){ document.documentElement.dataset.theme=t; if(t==='dark'){ const b=document.getElementById('themeBtn'); if(b) b.textContent='☀️'; } } })();
+
+// ── 모바일 메뉴 ──
+function toggleMobile() { document.getElementById('mobileMenu').classList.toggle('open'); }
+
+// ── 스크롤 이벤트 ──
+window.addEventListener('scroll', ()=>{
+  const d=document.documentElement;
+  const pct=(d.scrollTop/(d.scrollHeight-d.clientHeight))*100;
+  document.getElementById('readingBar').style.width=pct+'%';
+  document.getElementById('backTop').classList.toggle('show', d.scrollTop>400);
+});
+
+// ── Toast ──
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+// 초기 렌더
+renderPosts();
 </script>
 </body>
 </html>
